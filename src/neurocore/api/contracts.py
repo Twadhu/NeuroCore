@@ -33,8 +33,8 @@ class SpikeEvent:
         _time(self.time_us, "time_us")
         if isinstance(self.neuron_id, bool) or not isinstance(self.neuron_id, int) or self.neuron_id < 0:
             raise ValueError("neuron_id must be a non-negative integer")
-        if not isfinite(self.weight) or self.weight <= 0:
-            raise ValueError("weight must be finite and positive")
+        if not isfinite(self.weight) or self.weight == 0:
+            raise ValueError("weight must be finite and non-zero")
         if self.channel is not None:
             _identifier(self.channel, "channel")
 
@@ -106,6 +106,8 @@ class BackendObservation:
     end_us: int
     events: tuple[SpikeEvent, ...]
     readouts: Mapping[str, NeuralReadout]
+    stability: Mapping[str, float] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "readouts", MappingProxyType(dict(self.readouts)))
+        object.__setattr__(self, "stability", MappingProxyType(dict(self.stability)))

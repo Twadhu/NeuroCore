@@ -59,3 +59,12 @@ class NeuralBackend(ABC):
 
     @abstractmethod
     def close(self, handle: RuntimeHandle) -> None: ...
+
+    def set_learning(self, handle: RuntimeHandle, enabled: bool) -> None:
+        raise NotImplementedError("this backend does not support learning controls")
+
+    def weights(self, handle: RuntimeHandle) -> Mapping[str, Any]:
+        raise NotImplementedError("this backend does not expose synaptic weights")
+
+    def learning_history(self, handle: RuntimeHandle) -> tuple[dict[str, Any], ...]:
+        raise NotImplementedError("this backend does not expose learning history")

@@ -111,7 +111,7 @@ def test_runtime_replay_is_deterministic_and_entities_are_isolated():
     other.open_session("machine-2")
     assert other._handle("machine-1", "default") != other._handle("machine-2", "default")
     assert np.array_equal(
-        other.checkpoint("machine-1")["voltage"], other.checkpoint("machine-2")["voltage"]
+        other.checkpoint("machine-1")["neural_state"]["voltage"], other.checkpoint("machine-2")["neural_state"]["voltage"]
     )
     first.close()
     second.close()
@@ -125,8 +125,8 @@ def test_application_adapters_share_runtime_without_sharing_neural_state():
     robot = NeuroSafeAdapter(runtime).process("robot-1", {"eeg": 1.0}, 0, 0)
     machine = MachinePulseAdapter(runtime).process("machine-1", {"physics": 1.0}, 0, 0)
     assert robot.application == "neurosafe" and machine.application == "machinepulse"
-    assert runtime.checkpoint("robot-1")["entity_id"] == "robot-1"
-    assert runtime.checkpoint("machine-1")["entity_id"] == "machine-1"
+    assert runtime.checkpoint("robot-1")["neural_state"]["entity_id"] == "robot-1"
+    assert runtime.checkpoint("machine-1")["neural_state"]["entity_id"] == "machine-1"
 
 
 def test_invalid_inputs_and_stale_frames_are_rejected():

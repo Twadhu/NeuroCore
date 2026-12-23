@@ -1,6 +1,13 @@
 """Backend-neutral network representation and event processing."""
 
 from .events import EventQueue
-from .graph import NetworkDescription, PopulationSpec, ProjectionSpec, ReadoutSpec
+from .graph import (
+    HomeostasisConfig,
+    NetworkDescription,
+    PopulationSpec,
+    ProjectionSpec,
+    ReadoutSpec,
+    STDPConfig,
+)
 
-__all__ = ["EventQueue", "NetworkDescription", "PopulationSpec", "ProjectionSpec", "ReadoutSpec"]
+__all__ = ["EventQueue", "HomeostasisConfig", "NetworkDescription", "PopulationSpec", "ProjectionSpec", "ReadoutSpec", "STDPConfig"]
