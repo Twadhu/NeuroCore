@@ -37,6 +37,36 @@ prediction = brain.push({
 
 A `None` result means insufficient, missing, ambiguous, or conflicting evidence. `brain.diagnostics()` exposes pool rates, spikes, channel gains, and trusted learning counts.
 
+## Persistent neural runtime (P0)
+
+The new runtime complements the batch-oriented `StreamingBrain`; it does not change its behavior. A `NetworkDescription` defines LIF populations, explicit recurrent projections, and readouts. `NumpyBackend` retains membrane voltage, refractory state, simulation time, and delayed spikes across calls. Each `(entity_id, context_id)` has an independent session and deterministic sensory random stream.
+
+```python
+from neurocore import (
+    ChannelEncoder, NetworkDescription, NeuralRuntime, NumpyBackend,
+    PopulationSpec, ReadoutSpec, SensoryFrame,
+)
+
+network = NetworkDescription(
+    "machine-monitor",
+    populations=(PopulationSpec("input", 4),),
+    readouts=(ReadoutSpec("activity", "input"),),
+)
+runtime = NeuralRuntime(
+    NumpyBackend(), network, ChannelEncoder({"vibration": (0, 1, 2, 3)})
+)
+result = runtime.process(SensoryFrame(
+    entity_id="machine-17", context_id="loaded", timestamp_us=0,
+    channels={"vibration": 0.8}, sequence=0,
+))
+assert result.observation.readouts["activity"].end_us == 1_000
+checkpoint = runtime.checkpoint("machine-17", "loaded")
+```
+
+`NeuroSafeAdapter` and `MachinePulseAdapter` accept normalized application features through the same runtime. They do not replace EEG decoding, fault evidence construction, application policies, or safety checks. Neural checkpoints are versioned in-memory snapshots; applications remain responsible for trusted persistence and access control.
+
+The P0 backend does **not** yet implement STDP, homeostasis, CPGs, or hardware deployment. Its capability report exposes these limitations explicitly.
+
 ## Safety modes
 
 - `OBSERVATION`: compute and inspect results, but emit no control action.
