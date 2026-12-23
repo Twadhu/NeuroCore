@@ -9,6 +9,8 @@ from .api import (
     RuntimeResult,
     SensoryFrame,
     SpikeEvent,
+    load_runtime_checkpoint,
+    save_runtime_checkpoint,
 )
 from .backends import CompiledNetwork, NeuralBackend, NumpyBackend, RuntimeHandle
 from .brain import (
@@ -27,7 +29,14 @@ from .memory import (
     load_learning_checkpoint,
     save_learning_checkpoint,
 )
-from .network import NetworkDescription, PopulationSpec, ProjectionSpec, ReadoutSpec
+from .network import (
+    HomeostasisConfig,
+    NetworkDescription,
+    PopulationSpec,
+    ProjectionSpec,
+    ReadoutSpec,
+    STDPConfig,
+)
 from .prediction import Forecast, LinearTrend
 from .safety import (
     ActionProposal,
@@ -53,6 +62,7 @@ __all__ = [
     "ContextMatch",
     "ContextMemory",
     "Forecast",
+    "HomeostasisConfig",
     "LearningCheckpointError",
     "LinearTrend",
     "NetworkDescription",
@@ -68,6 +78,7 @@ __all__ = [
     "RewardModulatedPlasticity",
     "RuntimeHandle",
     "RuntimeResult",
+    "STDPConfig",
     "SafetyContext",
     "SafetyDecision",
     "SafetyGate",
@@ -78,7 +89,9 @@ __all__ = [
     "SpikingDecisionCircuit",
     "StreamingBrain",
     "load_learning_checkpoint",
+    "load_runtime_checkpoint",
     "save_learning_checkpoint",
+    "save_runtime_checkpoint",
 ]
 
 __version__ = "0.1.0"

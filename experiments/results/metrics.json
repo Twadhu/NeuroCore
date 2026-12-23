@@ -1,0 +1,153 @@
+{
+  "stdp_timing": [
+    {
+      "delta_ms": -40,
+      "weight_change": -0.01422740715865134
+    },
+    {
+      "delta_ms": -20,
+      "weight_change": -0.0386741023454501
+    },
+    {
+      "delta_ms": -10,
+      "weight_change": -0.06376281516217736
+    },
+    {
+      "delta_ms": -5,
+      "weight_change": -0.0818730753077982
+    },
+    {
+      "delta_ms": -2,
+      "weight_change": -0.09512294245007141
+    },
+    {
+      "delta_ms": 2,
+      "weight_change": 0.09512294245007147
+    },
+    {
+      "delta_ms": 5,
+      "weight_change": 0.0818730753077982
+    },
+    {
+      "delta_ms": 10,
+      "weight_change": 0.0637628151621773
+    },
+    {
+      "delta_ms": 20,
+      "weight_change": 0.0386741023454501
+    },
+    {
+      "delta_ms": 40,
+      "weight_change": 0.01422740715865134
+    }
+  ],
+  "association": {
+    "training_trials": 120,
+    "baseline_accuracy": 0.0,
+    "learned_accuracy": 1.0,
+    "generalization_accuracy": 1.0,
+    "baseline": {
+      "full_a": {
+        "counts": [
+          0,
+          0
+        ],
+        "correct": false
+      },
+      "full_b": {
+        "counts": [
+          0,
+          0
+        ],
+        "correct": false
+      },
+      "variant_a": {
+        "counts": [
+          0,
+          0
+        ],
+        "correct": false
+      },
+      "variant_b": {
+        "counts": [
+          0,
+          0
+        ],
+        "correct": false
+      }
+    },
+    "learned": {
+      "full_a": {
+        "counts": [
+          1,
+          0
+        ],
+        "correct": true
+      },
+      "full_b": {
+        "counts": [
+          0,
+          1
+        ],
+        "correct": true
+      },
+      "variant_a": {
+        "counts": [
+          1,
+          0
+        ],
+        "correct": true
+      },
+      "variant_b": {
+        "counts": [
+          0,
+          1
+        ],
+        "correct": true
+      }
+    },
+    "training_wall_seconds": 2.6062399999937043
+  },
+  "checkpoint": {
+    "restored_accuracy": 1.0,
+    "weights_exact": true,
+    "results": {
+      "full_a": {
+        "counts": [
+          1,
+          0
+        ],
+        "correct": true
+      },
+      "full_b": {
+        "counts": [
+          0,
+          1
+        ],
+        "correct": true
+      },
+      "variant_a": {
+        "counts": [
+          1,
+          0
+        ],
+        "correct": true
+      },
+      "variant_b": {
+        "counts": [
+          0,
+          1
+        ],
+        "correct": true
+      }
+    }
+  },
+  "entity_isolation": true,
+  "homeostasis": {
+    "target_hz": 10,
+    "early_mean_rate_hz": 45.98522139858646,
+    "late_mean_rate_hz": 14.6644417917888,
+    "final_threshold": 23.293127291587567,
+    "maximum_threshold": 25.031160275552008
+  }
+}

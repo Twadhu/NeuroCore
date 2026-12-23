@@ -1,4 +1,4 @@
-"""Validated, serializable network description independent of execution backends."""
+"""Validated network, plasticity, and homeostasis descriptions."""
 
 from __future__ import annotations
 
@@ -10,6 +10,24 @@ from ..api.contracts import _identifier
 
 
 @dataclass(frozen=True)
+class HomeostasisConfig:
+    """Exponential rate tracking with bounded adaptive spike thresholds."""
+
+    target_rate_hz: float = 5.0
+    rate_tau_us: int = 100_000
+    adaptation_rate: float = 0.01
+    minimum_threshold: float = 0.5
+    maximum_threshold: float = 5.0
+
+    def __post_init__(self) -> None:
+        values = (self.target_rate_hz, self.adaptation_rate, self.minimum_threshold, self.maximum_threshold)
+        if not all(isfinite(value) for value in values) or self.target_rate_hz <= 0 or self.adaptation_rate < 0:
+            raise ValueError("invalid homeostasis target or adaptation rate")
+        if self.rate_tau_us <= 0 or not 0 < self.minimum_threshold <= self.maximum_threshold:
+            raise ValueError("invalid homeostasis time constant or threshold bounds")
+
+
+@dataclass(frozen=True)
 class PopulationSpec:
     name: str
     size: int
@@ -18,6 +36,7 @@ class PopulationSpec:
     reset: float = 0.0
     refractory_us: int = 2_000
     leak: float = 0.0
+    homeostasis: HomeostasisConfig | None = None
 
     def __post_init__(self) -> None:
         _identifier(self.name, "population name")
@@ -27,6 +46,29 @@ class PopulationSpec:
             raise ValueError("invalid membrane or refractory time")
         if not all(isfinite(value) for value in (self.threshold, self.reset, self.leak)) or self.threshold <= self.reset:
             raise ValueError("threshold must exceed reset and all values must be finite")
+        if self.homeostasis and not self.homeostasis.minimum_threshold <= self.threshold <= self.homeostasis.maximum_threshold:
+            raise ValueError("initial threshold must lie within homeostatic bounds")
+
+
+@dataclass(frozen=True)
+class STDPConfig:
+    """Nearest-trace pair-based exponential STDP with fixed sign bounds."""
+
+    a_plus: float = 0.01
+    a_minus: float = 0.012
+    tau_plus_us: int = 20_000
+    tau_minus_us: int = 20_000
+    minimum_weight: float = 0.0
+    maximum_weight: float = 2.0
+
+    def __post_init__(self) -> None:
+        values = (self.a_plus, self.a_minus, self.minimum_weight, self.maximum_weight)
+        if not all(isfinite(value) for value in values) or self.a_plus < 0 or self.a_minus < 0:
+            raise ValueError("invalid STDP amplitudes or bounds")
+        if self.tau_plus_us <= 0 or self.tau_minus_us <= 0 or self.minimum_weight > self.maximum_weight:
+            raise ValueError("invalid STDP time constants or weight bounds")
+        if self.minimum_weight < 0 < self.maximum_weight:
+            raise ValueError("STDP bounds cannot change a synapse's sign")
 
 
 @dataclass(frozen=True)
@@ -37,6 +79,7 @@ class ProjectionSpec:
     weight: float
     delay_us: int = 1_000
     pairs: tuple[tuple[int, int], ...] | None = None
+    plasticity: STDPConfig | None = None
 
     def __post_init__(self) -> None:
         _identifier(self.name, "projection name")
@@ -44,6 +87,8 @@ class ProjectionSpec:
         _identifier(self.post, "post")
         if not isfinite(self.weight) or self.delay_us < 0:
             raise ValueError("projection weight must be finite and delay non-negative")
+        if self.plasticity and not self.plasticity.minimum_weight <= self.weight <= self.plasticity.maximum_weight:
+            raise ValueError("initial synaptic weight is outside plasticity bounds")
         if self.pairs is not None:
             normalized = tuple((int(a), int(b)) for a, b in self.pairs)
             if len(set(normalized)) != len(normalized):
@@ -125,8 +170,6 @@ class NetworkDescription:
             for pre, post in projection.pairs:
                 yield self.neuron_id(projection.pre, pre), self.neuron_id(projection.post, post)
             return
-        if projection.pre == projection.post and projection.pairs is None:
-            raise ValueError("recurrent projections require explicit pairs")
         for pre in range(self._sizes[projection.pre]):
             for post in range(self._sizes[projection.post]):
                 yield self.neuron_id(projection.pre, pre), self.neuron_id(projection.post, post)

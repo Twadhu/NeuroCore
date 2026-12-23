@@ -63,9 +63,32 @@ assert result.observation.readouts["activity"].end_us == 1_000
 checkpoint = runtime.checkpoint("machine-17", "loaded")
 ```
 
-`NeuroSafeAdapter` and `MachinePulseAdapter` accept normalized application features through the same runtime. They do not replace EEG decoding, fault evidence construction, application policies, or safety checks. Neural checkpoints are versioned in-memory snapshots; applications remain responsible for trusted persistence and access control.
+`NeuroSafeAdapter` and `MachinePulseAdapter` accept normalized application features through the same runtime. They do not replace EEG decoding, fault evidence construction, application policies, or safety checks.
 
-The P0 backend does **not** yet implement STDP, homeostasis, CPGs, or hardware deployment. Its capability report exposes these limitations explicitly.
+## Adaptive synaptic learning (P1)
+
+`STDPConfig` enables projection-local pair-based exponential STDP with independent pre/post traces, causal potentiation, anti-causal depression, bounded weights, and fixed excitatory or inhibitory sign. `PopulationSpec.homeostasis` enables exponential firing-rate estimates and bounded adaptive thresholds. `runtime.set_learning(entity_id, enabled)` freezes both weight and threshold adaptation without stopping simulation.
+
+```python
+from neurocore import ProjectionSpec, STDPConfig, load_runtime_checkpoint, save_runtime_checkpoint
+
+projection = ProjectionSpec(
+    "learned-input", "sensory", "output", 0.1,
+    plasticity=STDPConfig(a_plus=0.01, a_minus=0.012, maximum_weight=2.0),
+)
+save_runtime_checkpoint("machine-17.json", runtime.checkpoint("machine-17", "loaded"))
+restored = load_runtime_checkpoint("machine-17.json")
+```
+
+Runtime checkpoints are versioned, SHA-256 checked, atomically written JSON. They include neural state, learned weights, projection-local traces, adaptive thresholds, firing rates, pending events and event order, learning history/control, sensory RNG state, and input sequence. Checkpoints are bound to network, entity, and context identity. Applications remain responsible for access control and for deciding whether experience is trusted.
+
+Run the reproducible experiments with the optional plotting dependency installed:
+
+```bash
+python experiments/p1_learning.py
+```
+
+The checked-in metrics and plots are in `experiments/results/`. In the controlled teacher-forced experiment, baseline accuracy was 0/4 and learned accuracy was 4/4, including two attenuated/dropped-input variants. Under the reported sustained stimulus, homeostasis reduced the late mean estimated rate to 14.66 Hz from an early 45.99 Hz. These are small deterministic simulations, not biological validation, benchmark-wide learning guarantees, or evidence of hardware performance. CPGs and neuromorphic hardware deployment remain unimplemented.
 
 ## Safety modes
 

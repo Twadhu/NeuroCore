@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import heapq
 from collections.abc import Iterable
-from itertools import count
 
 from ..api.contracts import SpikeEvent
 
@@ -12,14 +11,19 @@ from ..api.contracts import SpikeEvent
 class EventQueue:
     """A min-heap ordered by time, neuron, then insertion sequence."""
 
-    def __init__(self, events: Iterable[SpikeEvent] = ()) -> None:
-        self._sequence = count()
+    def __init__(self, events: Iterable[SpikeEvent] = (), *, next_sequence: int = 0) -> None:
+        self._next_sequence = next_sequence
         self._heap: list[tuple[int, int, int, SpikeEvent]] = []
         for event in events:
             self.push(event)
 
+    @property
+    def next_sequence(self) -> int:
+        return self._next_sequence
+
     def push(self, event: SpikeEvent) -> None:
-        heapq.heappush(self._heap, (event.time_us, event.neuron_id, next(self._sequence), event))
+        heapq.heappush(self._heap, (event.time_us, event.neuron_id, self._next_sequence, event))
+        self._next_sequence += 1
 
     def pop_due(self, time_us: int) -> list[SpikeEvent]:
         due: list[SpikeEvent] = []

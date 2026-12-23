@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 from collections.abc import Mapping
+from copy import deepcopy
 from dataclasses import dataclass
 from typing import Any
 
@@ -92,8 +93,25 @@ class NeuralRuntime:
             return self._sessions[key].handle
         if len(self._sessions) >= self.max_sessions:
             raise RuntimeError("runtime session capacity reached")
-        handle = self.backend.deploy(self.compiled, entity_id, context_id, checkpoint)
-        self._sessions[key] = _Session(handle, np.random.default_rng(self._seed(self.compiled.description, entity_id, context_id)))
+        neural_state = None
+        rng_state = None
+        sequence = -1
+        if checkpoint is not None:
+            required = {"schema", "version", "network_id", "entity_id", "context_id", "neural_state", "rng_state", "sequence"}
+            if set(checkpoint) != required or checkpoint["schema"] != "neurocore.runtime-state" or checkpoint["version"] != 2:
+                raise ValueError("unsupported runtime checkpoint")
+            if checkpoint["network_id"] != self.compiled.description.network_id or (checkpoint["entity_id"], checkpoint["context_id"]) != key:
+                raise ValueError("runtime checkpoint identity or network does not match")
+            neural_state = checkpoint["neural_state"]
+            rng_state = checkpoint["rng_state"]
+            sequence = checkpoint["sequence"]
+            if isinstance(sequence, bool) or not isinstance(sequence, int) or sequence < -1:
+                raise ValueError("runtime checkpoint sequence is invalid")
+        handle = self.backend.deploy(self.compiled, entity_id, context_id, neural_state)
+        rng = np.random.default_rng(self._seed(self.compiled.description, entity_id, context_id))
+        if rng_state is not None:
+            rng.bit_generator.state = deepcopy(rng_state)
+        self._sessions[key] = _Session(handle, rng, sequence)
         return handle
 
     def process(self, frame: SensoryFrame, duration_us: int | None = None) -> RuntimeResult:
@@ -113,7 +131,26 @@ class NeuralRuntime:
         return RuntimeResult(frame.entity_id, frame.context_id, frame.sequence, observation)
 
     def checkpoint(self, entity_id: str, context_id: str = "default") -> Mapping[str, Any]:
-        return self.backend.read_state(self._handle(entity_id, context_id))
+        session = self._sessions[(entity_id, context_id)]
+        return {
+            "schema": "neurocore.runtime-state",
+            "version": 2,
+            "network_id": self.compiled.description.network_id,
+            "entity_id": entity_id,
+            "context_id": context_id,
+            "neural_state": self.backend.read_state(session.handle),
+            "rng_state": deepcopy(session.rng.bit_generator.state),
+            "sequence": session.sequence,
+        }
+
+    def set_learning(self, entity_id: str, enabled: bool, context_id: str = "default") -> None:
+        self.backend.set_learning(self._handle(entity_id, context_id), enabled)
+
+    def weights(self, entity_id: str, context_id: str = "default") -> dict[str, np.ndarray]:
+        return self.backend.weights(self._handle(entity_id, context_id))
+
+    def learning_history(self, entity_id: str, context_id: str = "default") -> tuple[dict[str, Any], ...]:
+        return self.backend.learning_history(self._handle(entity_id, context_id))
 
     def reset(self, entity_id: str, context_id: str = "default") -> None:
         key = (entity_id, context_id)
