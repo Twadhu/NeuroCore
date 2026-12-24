@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from itertools import count
-from math import exp
+from math import exp, isfinite
 from typing import Any
 
 import numpy as np
@@ -22,7 +22,7 @@ from ..network.graph import NetworkDescription
 from .base import CompiledNetwork, NeuralBackend, RuntimeHandle
 
 CHECKPOINT_SCHEMA = "neurocore.numpy-lif-state"
-CHECKPOINT_VERSION = 2
+CHECKPOINT_VERSION = 3
 
 
 @dataclass
@@ -37,6 +37,8 @@ class _State:
     rates_hz: np.ndarray
     weights: dict[str, np.ndarray]
     initial_weights: dict[str, np.ndarray]
+    eligibility: dict[str, np.ndarray]
+    modulation: np.ndarray
     time_us: int = 0
     queue: EventQueue = field(default_factory=EventQueue)
     learning_enabled: bool = True
@@ -87,6 +89,8 @@ class NumpyBackend(NeuralBackend):
             {name: np.zeros(len(value)) for name, value in weights.items()},
             np.zeros(n), weights,
             {name: value.copy() for name, value in weights.items()},
+            {name: np.zeros(len(value)) for name, value in weights.items()},
+            np.zeros(n),
         )
         self._states[handle.handle_id] = state
         if checkpoint is not None:
@@ -113,6 +117,50 @@ class NumpyBackend(NeuralBackend):
     def learning_history(self, handle: RuntimeHandle) -> tuple[dict[str, Any], ...]:
         return tuple(dict(record, weight_changes=dict(record["weight_changes"])) for record in self._state(handle).history)
 
+    def apply_reward(
+        self, handle: RuntimeHandle, reward: float | Mapping[int, float], *, trusted: bool = False,
+    ) -> dict[str, float]:
+        """Convert pending eligibility into bounded weights using verified feedback."""
+        state = self._state(handle)
+        if not trusted:
+            raise ValueError("reward requires a trusted outcome")
+        modulation = np.zeros(state.compiled.description.neuron_count)
+        if isinstance(reward, Mapping):
+            for neuron_id, value in reward.items():
+                if isinstance(neuron_id, bool) or not isinstance(neuron_id, int) or not 0 <= neuron_id < len(modulation):
+                    raise ValueError("reward neuron_id is outside the network")
+                if not isfinite(value) or not -1 <= value <= 1:
+                    raise ValueError("reward values must be finite and in [-1, 1]")
+                modulation[neuron_id] = value
+        else:
+            if not isfinite(reward) or not -1 <= reward <= 1:
+                raise ValueError("reward must be finite and in [-1, 1]")
+            modulation.fill(reward)
+        state.modulation = modulation
+        changes: dict[str, float] = {}
+        if not state.learning_enabled or not np.any(modulation):
+            return changes
+        for spec, _, post_ids in self._projections(state.compiled.description):
+            config = spec.plasticity
+            if config is None or not config.reward_modulated:
+                continue
+            update = config.reward_scale * state.eligibility[spec.name] * modulation[post_ids]
+            if np.any(update):
+                weights = state.weights[spec.name]
+                weights[:] = np.clip(weights + update, config.minimum_weight, config.maximum_weight)
+                state.eligibility[spec.name] *= 0.0
+                changes[spec.name] = float(np.abs(update).sum())
+        state.history.append({
+            "time_us": state.time_us, "weight_changes": changes,
+            "mean_rate_hz": float(state.rates_hz.mean()),
+            "max_rate_hz": float(state.rates_hz.max()),
+            "mean_threshold": float(state.thresholds.mean()),
+            "learning_enabled": state.learning_enabled,
+            "reward": float(modulation.sum()),
+        })
+        del state.history[:-self.history_limit]
+        return changes
+
     def _projections(self, description: NetworkDescription) -> list[tuple[Any, np.ndarray, np.ndarray]]:
         result = []
         for spec in description.projections:
@@ -136,8 +184,11 @@ class NumpyBackend(NeuralBackend):
                 mask = np.isin(post_ids, fired)
                 update[mask] += spec.plasticity.a_plus * state.pre_trace[spec.name][mask]
             if np.any(update):
-                weights[:] = np.clip(weights + update, spec.plasticity.minimum_weight, spec.plasticity.maximum_weight)
-                changes[spec.name] = changes.get(spec.name, 0.0) + float(np.abs(update).sum())
+                if spec.plasticity.reward_modulated:
+                    state.eligibility[spec.name] += update
+                else:
+                    weights[:] = np.clip(weights + update, spec.plasticity.minimum_weight, spec.plasticity.maximum_weight)
+                    changes[spec.name] = changes.get(spec.name, 0.0) + float(np.abs(update).sum())
             if pre:
                 state.pre_trace[spec.name][np.isin(pre_ids, fired)] += 1.0
             if post:
@@ -180,6 +231,11 @@ class NumpyBackend(NeuralBackend):
             spec.name: exp(-description.dt_us / spec.plasticity.tau_minus_us)
             for spec in description.projections if spec.plasticity
         }
+        eligibility_decay = {
+            spec.name: exp(-description.dt_us / spec.plasticity.eligibility_tau_us)
+            for spec in description.projections
+            if spec.plasticity and spec.plasticity.reward_modulated
+        }
         projections = self._projections(description)
         emitted: list[SpikeEvent] = []
         counts = np.zeros(description.neuron_count, dtype=np.int64)
@@ -192,6 +248,8 @@ class NumpyBackend(NeuralBackend):
                 if spec.plasticity:
                     state.pre_trace[spec.name] *= trace_decay_plus[spec.name]
                     state.post_trace[spec.name] *= trace_decay_minus[spec.name]
+                    if spec.name in eligibility_decay:
+                        state.eligibility[spec.name] *= eligibility_decay[spec.name]
             current = np.zeros(description.neuron_count)
             due = state.queue.pop_due(tick)
             for event in due:
@@ -246,9 +304,10 @@ class NumpyBackend(NeuralBackend):
         state = self._state(handle)
         for array in (state.voltage, state.refractory_us, state.rates_hz):
             array.fill(0)
-        for traces in (state.pre_trace, state.post_trace):
+        for traces in (state.pre_trace, state.post_trace, state.eligibility):
             for value in traces.values():
                 value.fill(0)
+        state.modulation.fill(0)
         state.thresholds = np.concatenate([np.full(p.size, p.threshold) for p in state.compiled.description.populations])
         state.weights = {name: value.copy() for name, value in state.initial_weights.items()}
         state.time_us = 0
@@ -265,6 +324,8 @@ class NumpyBackend(NeuralBackend):
             "refractory_us": state.refractory_us.copy(), "thresholds": state.thresholds.copy(),
             "pre_trace": {name: value.copy() for name, value in state.pre_trace.items()},
             "post_trace": {name: value.copy() for name, value in state.post_trace.items()},
+            "eligibility": {name: value.copy() for name, value in state.eligibility.items()},
+            "modulation": state.modulation.copy(),
             "rates_hz": state.rates_hz.copy(), "weights": self.weights(handle),
             "pending_events": self._pending(state), "event_sequence": state.queue.next_sequence,
             "learning_enabled": state.learning_enabled,
@@ -282,7 +343,10 @@ class NumpyBackend(NeuralBackend):
             "refractory_us", "thresholds", "pre_trace", "post_trace", "rates_hz", "weights",
             "pending_events", "event_sequence", "learning_enabled", "history",
         }
-        if set(checkpoint) != required or checkpoint["schema"] != CHECKPOINT_SCHEMA or checkpoint["version"] != CHECKPOINT_VERSION:
+        version = checkpoint["version"]
+        if version == CHECKPOINT_VERSION:
+            required |= {"eligibility", "modulation"}
+        if set(checkpoint) != required or checkpoint["schema"] != CHECKPOINT_SCHEMA or version not in (2, CHECKPOINT_VERSION):
             raise ValueError("unsupported neural checkpoint")
         if checkpoint["network_id"] != description.network_id:
             raise ValueError("checkpoint network does not match")
@@ -308,6 +372,18 @@ class NumpyBackend(NeuralBackend):
                 if value.shape != target.shape or not np.all(np.isfinite(value)) or np.any(value < 0):
                     raise ValueError(f"checkpoint {trace_name} has invalid shape or values")
                 getattr(state, trace_name)[name] = value.copy()
+        if version == CHECKPOINT_VERSION:
+            if set(checkpoint["eligibility"]) != set(state.eligibility):
+                raise ValueError("checkpoint eligibility projections do not match")
+            for name, target in state.eligibility.items():
+                value = np.asarray(checkpoint["eligibility"][name], dtype=float)
+                if value.shape != target.shape or not np.all(np.isfinite(value)):
+                    raise ValueError("checkpoint eligibility has invalid shape or values")
+                state.eligibility[name] = value.copy()
+            modulation = np.asarray(checkpoint["modulation"], dtype=float)
+            if modulation.shape != (description.neuron_count,) or not np.all(np.isfinite(modulation)) or np.any(np.abs(modulation) > 1):
+                raise ValueError("checkpoint modulation has invalid shape or values")
+            state.modulation = modulation.copy()
         state.voltage = arrays["voltage"].copy()
         state.refractory_us = arrays["refractory_us"].copy()
         state.thresholds = arrays["thresholds"].copy()

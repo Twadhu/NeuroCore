@@ -2,5 +2,9 @@
 
 from .association import AssociationResult, SpikingPatternAssociator
 from .plasticity import RewardModulatedPlasticity
+from .temporal import TemporalPatternAssociator, TemporalState
 
-__all__ = ["AssociationResult", "RewardModulatedPlasticity", "SpikingPatternAssociator"]
+__all__ = [
+    "AssociationResult", "RewardModulatedPlasticity", "SpikingPatternAssociator",
+    "TemporalPatternAssociator", "TemporalState",
+]
