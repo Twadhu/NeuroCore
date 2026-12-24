@@ -21,6 +21,13 @@ from .brain import (
     SpikingDecisionCircuit,
     StreamingBrain,
 )
+from .hardware import (
+    FixedPointLIFCore,
+    FixedPointSpike,
+    HardwareResourceEstimate,
+    QuantizationConfig,
+    SparseConnectivity,
+)
 from .learning import RewardModulatedPlasticity
 from .memory import (
     ContextMatch,
@@ -61,7 +68,10 @@ __all__ = [
     "CompiledNetwork",
     "ContextMatch",
     "ContextMemory",
+    "FixedPointLIFCore",
+    "FixedPointSpike",
     "Forecast",
+    "HardwareResourceEstimate",
     "HomeostasisConfig",
     "LearningCheckpointError",
     "LinearTrend",
@@ -74,6 +84,7 @@ __all__ = [
     "OperatingMode",
     "PopulationSpec",
     "ProjectionSpec",
+    "QuantizationConfig",
     "ReadoutSpec",
     "RewardModulatedPlasticity",
     "RuntimeHandle",
@@ -85,6 +96,7 @@ __all__ = [
     "SafetyGateConfig",
     "SafetyResult",
     "SensoryFrame",
+    "SparseConnectivity",
     "SpikeEvent",
     "SpikingDecisionCircuit",
     "StreamingBrain",
