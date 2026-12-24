@@ -60,13 +60,21 @@ class STDPConfig:
     tau_minus_us: int = 20_000
     minimum_weight: float = 0.0
     maximum_weight: float = 2.0
+    reward_modulated: bool = False
+    eligibility_tau_us: int = 200_000
+    reward_scale: float = 1.0
 
     def __post_init__(self) -> None:
-        values = (self.a_plus, self.a_minus, self.minimum_weight, self.maximum_weight)
+        values = (
+            self.a_plus, self.a_minus, self.minimum_weight, self.maximum_weight,
+            self.reward_scale,
+        )
         if not all(isfinite(value) for value in values) or self.a_plus < 0 or self.a_minus < 0:
             raise ValueError("invalid STDP amplitudes or bounds")
         if self.tau_plus_us <= 0 or self.tau_minus_us <= 0 or self.minimum_weight > self.maximum_weight:
             raise ValueError("invalid STDP time constants or weight bounds")
+        if self.eligibility_tau_us <= 0 or self.reward_scale < 0:
+            raise ValueError("invalid eligibility time constant or reward scale")
         if self.minimum_weight < 0 < self.maximum_weight:
             raise ValueError("STDP bounds cannot change a synapse's sign")
 

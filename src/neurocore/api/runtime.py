@@ -172,6 +172,17 @@ class NeuralRuntime:
     def learning_history(self, entity_id: str, context_id: str = "default") -> tuple[dict[str, Any], ...]:
         return self.backend.learning_history(self._handle(entity_id, context_id))
 
+    def apply_reward(
+        self, entity_id: str, reward: float | Mapping[int, float], *,
+        context_id: str = "default", trusted: bool = False,
+    ) -> Mapping[str, float]:
+        return self.backend.apply_reward(
+            self._handle(entity_id, context_id), reward, trusted=trusted,
+        )
+
+    def reset_activity(self, entity_id: str, context_id: str = "default") -> None:
+        self.backend.reset_activity(self._handle(entity_id, context_id))
+
     def reset(self, entity_id: str, context_id: str = "default") -> None:
         key = (entity_id, context_id)
         self.backend.reset(self._handle(entity_id, context_id))

@@ -90,6 +90,23 @@ python experiments/p1_learning.py
 
 The checked-in metrics and plots are in `experiments/results/`. In the controlled teacher-forced experiment, baseline accuracy was 0/4 and learned accuracy was 4/4, including two attenuated/dropped-input variants. Under the reported sustained stimulus, homeostasis reduced the late mean estimated rate to 14.66 Hz from an early 45.99 Hz. These are small deterministic simulations, not biological validation, benchmark-wide learning guarantees, or evidence of hardware performance. CPGs and neuromorphic hardware deployment remain unimplemented.
 
+## Temporal reward-modulated learning (P3)
+
+`TemporalPatternAssociator` adds ordered-window encoding, centered signed current/average evidence, temporal deltas, recurrent competition, and mistake-driven reward-modulated STDP. `STDPConfig(reward_modulated=True)` accumulates decaying eligibility; `runtime.apply_reward(..., trusted=True)` applies scalar or class-targeted verified feedback. Temporal checkpoints include neural state and per-entity EMA state. P2 immediate STDP remains available for controlled comparisons.
+
+```python
+from neurocore.learning import TemporalPatternAssociator
+
+associator = TemporalPatternAssociator(("forward", "reverse"), input_size=2)
+result = associator.observe(
+    "machine-17", ((1.0, 0.0), (0.5, 0.5), (0.0, 1.0)),
+    label="forward", learn=True, trusted=True,
+)
+checkpoint = associator.checkpoint("machine-17")
+```
+
+See `docs/P3_MECHANISMS.md` for rejected variants and research references. Application notebooks provide recorded and raw PhysioNet routes and multi-seed motor simulations. These mechanisms are experimental and do not establish biological equivalence, physical fault-prediction superiority, or safe autonomous compensation.
+
 ## Safety modes
 
 - `OBSERVATION`: compute and inspect results, but emit no control action.

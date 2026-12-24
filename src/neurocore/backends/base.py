@@ -51,6 +51,9 @@ class NeuralBackend(ABC):
         duration_us: int,
     ) -> BackendObservation: ...
 
+    def reset_activity(self, handle: RuntimeHandle) -> None:
+        raise NotImplementedError("this backend does not support transient activity reset")
+
     @abstractmethod
     def reset(self, handle: RuntimeHandle) -> None: ...
 
@@ -68,3 +71,8 @@ class NeuralBackend(ABC):
 
     def learning_history(self, handle: RuntimeHandle) -> tuple[dict[str, Any], ...]:
         raise NotImplementedError("this backend does not expose learning history")
+
+    def apply_reward(
+        self, handle: RuntimeHandle, reward: float | Mapping[int, float], *, trusted: bool = False,
+    ) -> Mapping[str, float]:
+        raise NotImplementedError("this backend does not support reward-modulated learning")
