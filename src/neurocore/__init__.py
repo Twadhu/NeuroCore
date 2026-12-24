@@ -44,6 +44,7 @@ from .network import (
     ReadoutSpec,
     STDPConfig,
 )
+from .physical_prediction import ActionPhysicalPredictionCircuit, PhysicalPrediction
 from .prediction import Forecast, LinearTrend
 from .safety import (
     ActionProposal,
@@ -57,6 +58,7 @@ from .safety import (
 )
 
 __all__ = [
+    "ActionPhysicalPredictionCircuit",
     "ActionProposal",
     "AuditRecord",
     "BackendCapabilities",
@@ -82,6 +84,7 @@ __all__ = [
     "NeuralRuntime",
     "NumpyBackend",
     "OperatingMode",
+    "PhysicalPrediction",
     "PopulationSpec",
     "ProjectionSpec",
     "QuantizationConfig",
