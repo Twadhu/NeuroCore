@@ -88,6 +88,9 @@ def load_runtime_checkpoint(path: str | Path) -> Mapping[str, Any]:
     ) or (
         checkpoint.get("schema") == "neurocore.temporal-association-state"
         and checkpoint.get("version") in (1, 2)
+    ) or (
+        checkpoint.get("schema") == "neurocore.physical-prediction-state"
+        and checkpoint.get("version") == 1
     ))
     if not supported:
         raise RuntimeCheckpointError("unsupported runtime checkpoint")
