@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from copy import deepcopy
 from dataclasses import dataclass
 from typing import Any
@@ -129,6 +129,26 @@ class NeuralRuntime:
         observation = self.backend.step(session.handle, events, duration)
         session.sequence = frame.sequence
         return RuntimeResult(frame.entity_id, frame.context_id, frame.sequence, observation)
+
+    def process_events(
+        self,
+        entity_id: str,
+        events: Iterable[SpikeEvent],
+        duration_us: int,
+        *,
+        context_id: str = "default",
+        sequence: int = 0,
+    ) -> RuntimeResult:
+        """Advance a session with application-encoded events, bypassing ChannelEncoder."""
+        key = (entity_id, context_id)
+        if key not in self._sessions:
+            self.open_session(entity_id, context_id)
+        session = self._sessions[key]
+        if sequence <= session.sequence:
+            raise ValueError("event sequence must increase within each session")
+        observation = self.backend.step(session.handle, events, duration_us)
+        session.sequence = sequence
+        return RuntimeResult(entity_id, context_id, sequence, observation)
 
     def checkpoint(self, entity_id: str, context_id: str = "default") -> Mapping[str, Any]:
         session = self._sessions[(entity_id, context_id)]
