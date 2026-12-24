@@ -86,7 +86,7 @@ class SpikingPatternAssociator:
         start = state["time_us"]
         from ..api.contracts import SpikeEvent
         events = [
-            SpikeEvent(start + step * 1_000, index, 0.15 * float(value) or 1e-9)
+            SpikeEvent(start + step * 1_000, index, 0.25 * float(value) or 1e-9)
             for index, value in enumerate(vector) if value > 0
             for step in range(self.input_steps)
         ]
