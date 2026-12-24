@@ -1,0 +1,26 @@
+{
+  "scope": "software-only fixed-point feasibility; sparse recurrent routing, no physical-chip claim",
+  "neurons": 64,
+  "synapses": 128,
+  "ticks": 200,
+  "input_events": 40,
+  "weight_bits": 8,
+  "state_bits": 24,
+  "maximum_initial_weight_quantization_error": 0.0,
+  "quantized_spikes": 387,
+  "float_spikes": 220,
+  "spike_jaccard_agreement": 0.5644329896907216,
+  "maximum_final_voltage_absolute_drift": 15.0,
+  "quantized_execution_seconds": 0.09774639998795465,
+  "float_execution_seconds": 0.010457500000484288,
+  "resources": {
+    "weight_bytes": 256,
+    "connectivity_bytes": 2056,
+    "neuron_state_bytes": 512,
+    "learning_state_bytes": 1024,
+    "total_bytes": 3848,
+    "dense_float32_weight_bytes": 16384,
+    "sparse_total_vs_dense_float32": 0.23486328125
+  },
+  "limitations": "Tick-based neuron updates with event-routed sparse synapses; traces use dense per-synapse arrays. No timing, energy, silicon, or asynchronous-hardware claim."
+}

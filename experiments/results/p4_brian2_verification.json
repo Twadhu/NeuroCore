@@ -1,0 +1,7 @@
+{
+  "component": "Brian2 independent LIF/synapse simulation",
+  "scope": "causal pre-before-post direction check, not exact numerical equivalence",
+  "brian2_weight": 0.5077491649796108,
+  "neurocore_weight": 0.5081873075307798,
+  "both_potentiate": true
+}
