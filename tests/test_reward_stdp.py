@@ -73,3 +73,30 @@ def test_eligibility_checkpoint_restores_exact_delayed_reward():
     np.testing.assert_array_equal(backend.weights(handle)["synapse"], restored.weights(other)["synapse"])
     np.testing.assert_array_equal(backend.read_state(handle)["modulation"], restored.read_state(other)["modulation"])
     assert backend.learning_history(handle) == restored.learning_history(other)
+
+
+def test_version_2_checkpoint_restores_with_empty_eligibility():
+    backend, handle = deploy()
+    backend.step(handle, [SpikeEvent(0, 0, 0.1), SpikeEvent(5_000, 1, 1.1)], 6_000)
+    checkpoint = dict(backend.read_state(handle))
+    checkpoint["version"] = 2
+    checkpoint.pop("eligibility")
+    checkpoint.pop("modulation")
+    restored = NumpyBackend()
+    other = restored.deploy(restored.compile(reward_network()), "entity", checkpoint=checkpoint)
+    np.testing.assert_array_equal(restored.weights(other)["synapse"], backend.weights(handle)["synapse"])
+    assert np.all(restored.read_state(other)["eligibility"]["synapse"] == 0)
+
+
+def test_activity_reset_preserves_weights_time_and_homeostasis():
+    backend, handle = deploy()
+    backend.step(handle, [SpikeEvent(0, 0, 0.1), SpikeEvent(5_000, 1, 1.1)], 6_000)
+    before = backend.read_state(handle)
+    backend.reset_activity(handle)
+    after = backend.read_state(handle)
+    np.testing.assert_array_equal(before["weights"]["synapse"], after["weights"]["synapse"])
+    np.testing.assert_array_equal(before["thresholds"], after["thresholds"])
+    np.testing.assert_array_equal(before["rates_hz"], after["rates_hz"])
+    assert before["time_us"] == after["time_us"]
+    assert np.all(after["voltage"] == 0) and not after["pending_events"]
+    assert np.all(after["eligibility"]["synapse"] == 0)

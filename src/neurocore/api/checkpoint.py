@@ -83,12 +83,12 @@ def load_runtime_checkpoint(path: str | Path) -> Mapping[str, Any]:
     if not isinstance(document, dict) or set(document) != {"payload", "sha256"} or document["sha256"] != _digest(document["payload"]):
         raise RuntimeCheckpointError("runtime checkpoint checksum mismatch")
     checkpoint = _from_jsonable(document["payload"])
-    supported = (
+    supported = isinstance(checkpoint, dict) and ((
         checkpoint.get("schema") == "neurocore.runtime-state" and checkpoint.get("version") == 2
     ) or (
         checkpoint.get("schema") == "neurocore.temporal-association-state"
         and checkpoint.get("version") == 1
-    )
-    if not isinstance(checkpoint, dict) or not supported:
+    ))
+    if not supported:
         raise RuntimeCheckpointError("unsupported runtime checkpoint")
     return checkpoint

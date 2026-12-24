@@ -18,7 +18,7 @@ def test_temporal_competitive_associator_learns_order_and_isolates_entities():
     unseen = associator.observe("machine-b", FORWARD)
     assert forward.label == "forward"
     assert reverse.label == "reverse"
-    assert all(weight == 0.08 for weights in associator.runtime.weights("machine-b").values() if "association" in weights for weight in [weights[0]])
+    assert all(weight == 0.2 for weights in associator.runtime.weights("machine-b").values() if "association" in weights for weight in [weights[0]])
     assert unseen.entity_id == "machine-b"
     with pytest.raises(ValueError, match="shape"):
         associator.observe("machine-a", (1.0, 0.0, 0.0))

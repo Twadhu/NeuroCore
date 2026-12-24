@@ -51,6 +51,9 @@ class NeuralBackend(ABC):
         duration_us: int,
     ) -> BackendObservation: ...
 
+    def reset_activity(self, handle: RuntimeHandle) -> None:
+        raise NotImplementedError("this backend does not support transient activity reset")
+
     @abstractmethod
     def reset(self, handle: RuntimeHandle) -> None: ...
 

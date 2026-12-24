@@ -300,6 +300,16 @@ class NumpyBackend(NeuralBackend):
         stability = {key: record[key] for key in ("mean_rate_hz", "max_rate_hz", "mean_threshold")}
         return BackendObservation(start, end, tuple(emitted), readouts, stability)
 
+    def reset_activity(self, handle: RuntimeHandle) -> None:
+        """Start an independent trial without erasing learned or temporal state."""
+        state = self._state(handle)
+        state.voltage.fill(0)
+        state.refractory_us.fill(0)
+        state.queue = EventQueue()
+        for traces in (state.pre_trace, state.post_trace, state.eligibility):
+            for value in traces.values():
+                value.fill(0)
+
     def reset(self, handle: RuntimeHandle) -> None:
         state = self._state(handle)
         for array in (state.voltage, state.refractory_us, state.rates_hz):

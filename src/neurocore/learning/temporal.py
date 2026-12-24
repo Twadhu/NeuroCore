@@ -33,8 +33,10 @@ class TemporalPatternAssociator:
     """Learn ordered normalized observations through recurrent competitive SNNs.
 
     Four evidence populations encode the current sample, its exponential moving
-    average, and positive/negative temporal changes. Verified labels activate a
-    teacher and apply class-targeted reward to pending synaptic eligibility.
+    average, and positive/negative temporal changes. Signed current and average
+    evidence use separate positive/negative populations. Verified labels first
+    undergo teacher-free inference; mistakes activate a teacher and apply
+    class-targeted reward to pending synaptic eligibility.
     Application labels and thresholds remain application-owned.
     """
 
@@ -59,7 +61,7 @@ class TemporalPatternAssociator:
         self.window_steps = window_steps
         self.settle_steps = settle_steps
         self.ema_alpha = float(ema_alpha)
-        channels = ("current", "average", "increase", "decrease")
+        channels = ("current", "average", "increase", "decrease", "current_negative", "average_negative")
         populations = tuple(
             PopulationSpec(name, self.input_size, refractory_us=0) for name in channels
         ) + (
@@ -72,12 +74,12 @@ class TemporalPatternAssociator:
             ),
         )
         plasticity = STDPConfig(
-            a_plus=0.03, a_minus=0.035, maximum_weight=2.0,
-            reward_modulated=True, eligibility_tau_us=500_000,
+            a_plus=0.03, a_minus=0.035, maximum_weight=1.0,
+            reward_modulated=True, eligibility_tau_us=500_000, reward_scale=0.2,
         )
         projections = tuple(
             ProjectionSpec(
-                f"association_{name}", name, "output", 0.08,
+                f"association_{name}", name, "output", 0.2,
                 plasticity=plasticity,
             ) for name in channels
         )
@@ -122,6 +124,38 @@ class TemporalPatternAssociator:
         windows = self._windows(values)
         if label is not None and (label not in self.labels or not learn or not trusted):
             raise ValueError("a valid teacher label requires learn=True and trusted=True")
+        if label is None or not learn:
+            return self._run(
+                entity_id, windows, context_id=context_id, label=label, learn=learn, trusted=trusted,
+            )
+        key = (entity_id, context_id)
+        original = self._states.get(key)
+        original_ema = windows[0].copy() if original is None else original.ema.copy()
+        prediction = self._run(entity_id, windows, context_id=context_id)
+        if prediction.label == label:
+            return AssociationResult(
+                prediction.entity_id, prediction.context_id, prediction.probabilities,
+                prediction.label, prediction.spikes, True,
+            )
+        sequence = self.runtime.checkpoint(entity_id, context_id)["sequence"]
+        self._states[key] = TemporalState(original_ema, sequence)
+        return self._run(
+            entity_id, windows, context_id=context_id, label=label, learn=True, trusted=trusted,
+        )
+
+    def _run(
+        self,
+        entity_id: str,
+        values: Sequence[float] | Sequence[Sequence[float]],
+        *,
+        context_id: str = "default",
+        label: str | None = None,
+        learn: bool = False,
+        trusted: bool = False,
+    ) -> AssociationResult:
+        windows = self._windows(values)
+        if label is not None and (label not in self.labels or not learn or not trusted):
+            raise ValueError("a valid teacher label requires learn=True and trusted=True")
         key = (entity_id, context_id)
         self.runtime.open_session(entity_id, context_id)
         temporal = self._states.get(key)
@@ -130,22 +164,29 @@ class TemporalPatternAssociator:
             temporal = TemporalState(windows[0].copy(), checkpoint["sequence"])
         sequence = temporal.sequence + 1
         self.runtime.set_learning(entity_id, learn, context_id)
+        self.runtime.reset_activity(entity_id, context_id)
         neural = self.runtime.checkpoint(entity_id, context_id)["neural_state"]
         start = neural["time_us"]
         events: list[SpikeEvent] = []
         ema = temporal.ema.copy()
-        output_offset = 4 * self.input_size
+        output_offset = 6 * self.input_size
         target_offset = output_offset + self.labels.index(label) if label is not None else None
         for window_index, current in enumerate(windows):
             delta = current - ema
             ema = self.ema_alpha * current + (1 - self.ema_alpha) * ema
-            encoded = np.concatenate((current, ema, np.maximum(delta, 0), np.maximum(-delta, 0)))
+            current_centered = current - current.mean()
+            average_centered = ema - ema.mean()
+            encoded = np.concatenate((
+                np.maximum(current_centered, 0), np.maximum(average_centered, 0),
+                np.maximum(delta, 0), np.maximum(-delta, 0),
+                np.maximum(-current_centered, 0), np.maximum(-average_centered, 0),
+            ))
             window_start = start + window_index * self.window_steps * 1_000
             for step in range(self.window_steps):
                 for index in np.flatnonzero(encoded > 0):
                     events.append(SpikeEvent(
                         window_start + step * 1_000, int(index),
-                        max(1e-9, 0.18 * float(encoded[index])),
+                        max(1e-9, 0.5 * float(encoded[index])),
                     ))
             if target_offset is not None:
                 events.append(SpikeEvent(
@@ -157,16 +198,17 @@ class TemporalPatternAssociator:
         )
         self._states[key] = TemporalState(ema, sequence)
         counts = {name: 0 for name in self.labels}
+        first_spike = {name: duration_us + 1 for name in self.labels}
         for event in result.observation.events:
             if event.neuron_id >= output_offset:
-                counts[self.labels[event.neuron_id - output_offset]] += 1
+                name = self.labels[event.neuron_id - output_offset]
+                counts[name] += 1
+                first_spike[name] = min(first_spike[name], event.time_us - start)
         if target_offset is not None:
-            rewards = {target_offset: 1.0}
-            rewards.update({
-                output_offset + index: -1.0
+            rewards = {
+                output_offset + index: 1.0 if name == label else -1.0
                 for index, name in enumerate(self.labels)
-                if name != label and counts[name] > 0
-            })
+            }
             self.runtime.apply_reward(
                 entity_id, rewards, context_id=context_id, trusted=True,
             )
@@ -175,7 +217,9 @@ class TemporalPatternAssociator:
             name: count / total if total else 1 / len(self.labels)
             for name, count in counts.items()
         }
-        winner = max(counts, key=counts.get) if total else None
+        winner = min(
+            self.labels, key=lambda name: (first_spike[name], -counts[name]),
+        ) if total else None
         return AssociationResult(
             entity_id, context_id, probabilities, winner, counts, learn and label is not None,
         )
