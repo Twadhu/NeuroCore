@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Twadhu/NeuroCore/contracts/machinepulse-p8-diagnostic-v1.schema.json",
+  "title": "NeuroCore P8 advisory diagnostic response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "timestamp", "event_id", "machine_id", "context_id", "session_id", "physical_predicted", "auxiliary_predicted", "predicted_std", "deviation_evidence", "threshold", "alarm", "abstain", "learning_authorized", "update_applied", "checkpoint", "resources", "energy"],
+  "properties": {
+    "schema": {"const": "neurocore.machinepulse-p8-diagnostic"},
+    "version": {"const": 1},
+    "timestamp": {"type": "number"},
+    "event_id": {"type": "string", "minLength": 1},
+    "machine_id": {"type": "string", "minLength": 1},
+    "context_id": {"type": "string", "minLength": 1},
+    "session_id": {"type": "string", "minLength": 1},
+    "physical_predicted": {"type": "array", "items": {"type": "number"}},
+    "auxiliary_predicted": {"type": "array", "items": {"type": "number"}},
+    "predicted_std": {"type": "array", "items": {"type": "number", "minimum": 0}},
+    "deviation_evidence": {"type": "number", "minimum": 0},
+    "threshold": {"type": "number", "minimum": 0},
+    "alarm": {"type": "boolean"},
+    "abstain": {"type": "boolean"},
+    "learning_authorized": {"type": "boolean"},
+    "update_applied": {"type": "boolean"},
+    "checkpoint": {
+      "type": "object",
+      "required": ["schema", "version"],
+      "properties": {"schema": {"type": "string"}, "version": {"type": "integer", "minimum": 1}}
+    },
+    "resources": {
+      "type": "object",
+      "required": ["persistent_state_bytes", "transient_state_bytes", "prediction_multiply_adds"],
+      "properties": {
+        "persistent_state_bytes": {"type": "integer", "minimum": 0},
+        "transient_state_bytes": {"type": "integer", "minimum": 0},
+        "prediction_multiply_adds": {"type": "integer", "minimum": 0},
+        "update_multiply_adds_when_triggered": {"type": "integer", "minimum": 0}
+      }
+    },
+    "energy": {"const": "not_measured"},
+    "control_authority": {"const": "none_advisory_only"}
+  }
+}

@@ -25,6 +25,9 @@ from .hardware import (
     FixedPointLIFCore,
     FixedPointSpike,
     HardwareResourceEstimate,
+    PortableP8Reference,
+    PortableP8Step,
+    Q16P8Reference,
     QuantizationConfig,
     SparseConnectivity,
 )
@@ -47,6 +50,7 @@ from .network import (
 from .physical_intelligence import EventPrediction, EventPredictiveMemory
 from .physical_prediction import ActionPhysicalPredictionCircuit, PhysicalPrediction
 from .prediction import Forecast, LinearTrend
+from .reliability import ReliabilityDecision, ReliableDeviationMonitor
 from .safety import (
     ActionProposal,
     AuditRecord,
@@ -89,9 +93,14 @@ __all__ = [
     "OperatingMode",
     "PhysicalPrediction",
     "PopulationSpec",
+    "PortableP8Reference",
+    "PortableP8Step",
     "ProjectionSpec",
+    "Q16P8Reference",
     "QuantizationConfig",
     "ReadoutSpec",
+    "ReliabilityDecision",
+    "ReliableDeviationMonitor",
     "RewardModulatedPlasticity",
     "RuntimeHandle",
     "RuntimeResult",

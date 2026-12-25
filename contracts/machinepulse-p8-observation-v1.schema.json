@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Twadhu/NeuroCore/contracts/machinepulse-p8-observation-v1.schema.json",
+  "title": "MachinePulse to NeuroCore P8 observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "timestamp", "event_id", "machine_id", "context_id", "session_id", "observed", "action_history", "sensor_health", "missing", "horizons", "learning_requested", "checkpoint"],
+  "properties": {
+    "schema": {"const": "machinepulse.neurocore-p8-observation"},
+    "version": {"const": 1},
+    "timestamp": {"type": "number", "description": "Finite seconds; nondecreasing within session. NaN/Infinity are invalid JSON contract values."},
+    "event_id": {"type": "string", "minLength": 1},
+    "machine_id": {"type": "string", "minLength": 1},
+    "context_id": {"type": "string", "minLength": 1},
+    "session_id": {"type": "string", "minLength": 1},
+    "observed": {"type": "array", "items": {"type": "number"}, "minItems": 1, "maxItems": 128},
+    "action_history": {"type": "array", "items": {"type": "array", "items": {"type": "number"}, "minItems": 0, "maxItems": 32}, "maxItems": 16},
+    "sensor_health": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}, "minItems": 1, "maxItems": 128},
+    "missing": {"type": "array", "items": {"type": "boolean"}, "minItems": 1, "maxItems": 128},
+    "horizons": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 8}, "minItems": 1, "uniqueItems": true},
+    "learning_requested": {"type": "boolean", "description": "True only for an externally declared normal-learning region; never inferred from fault labels by the core."},
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "version", "restore_if_compatible"],
+      "properties": {
+        "schema": {"type": "string", "minLength": 1},
+        "version": {"type": "integer", "minimum": 1},
+        "restore_if_compatible": {"type": "boolean"}
+      }
+    }
+  }
+}
