@@ -148,3 +148,40 @@ def test_p8_1_ambiguous_decision_guard_on_preserved_adverse_trace() -> None:
     assert ambiguous > 0
     assert q16.saturations == 0
     assert q16.int64_overflows == 0
+
+
+def test_p8_2_single_source_integer_gate_synchronizes_adverse_trace() -> None:
+    core, monitor, _ = references()
+    kwargs = {"decision_margin": 0.01}
+    reference = PortableP8Reference.from_event_memory(
+        core, "entity", "context", "session", monitor, **kwargs
+    )
+    q16 = Q16P8Reference(
+        core.shared_weights + core.adapters[("entity", "context")].weights,
+        core.adapters[("entity", "context")].residual_variance,
+        monitor.global_scale, monitor.interval_quantile, monitor.threshold,
+        shared_weights=core.shared_weights,
+        **kwargs,
+    )
+    rng = np.random.default_rng(83)
+    maximum_error = 0.0
+    for index in range(2000):
+        observed = np.clip(rng.normal(0, 0.25, 2), -3, 3)
+        action = rng.uniform(-1, 1, 2)
+        health = np.ones(2)
+        if index % 97 in (10, 11, 12):
+            health[index % 2] = 0
+        fixed = q16.observe(observed, action, health, learn=True)
+        expected = reference.observe(
+            observed, action, health, learn=True, authoritative_step=fixed
+        )
+        assert expected.alarm == fixed.alarm
+        assert expected.learning_authorized == fixed.learning_authorized
+        assert expected.update_applied == fixed.update_applied
+        maximum_error = max(
+            maximum_error,
+            float(np.max(np.abs(expected.physical_predicted - fixed.physical_predicted))),
+        )
+    assert maximum_error <= 5e-3
+    assert q16.saturations == 0
+    assert q16.int64_overflows == 0
