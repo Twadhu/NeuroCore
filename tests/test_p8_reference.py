@@ -110,3 +110,41 @@ def test_q16_saturation_is_reported() -> None:
     step = q16.observe([1e9, -1e9], [1e9, 1e9], [1, 1])
     assert step.saturations > 0
     assert np.all(np.isfinite(step.physical_predicted))
+
+
+def test_p8_1_ambiguous_decision_guard_on_preserved_adverse_trace() -> None:
+    """The P8.1 opt-in guard passes the trace retained as an xfail above."""
+
+    core, monitor, _ = references()
+    kwargs = {"decision_margin": 0.01}
+    reference = PortableP8Reference.from_event_memory(
+        core, "entity", "context", "session", monitor, **kwargs
+    )
+    q16 = Q16P8Reference(
+        core.shared_weights + core.adapters[("entity", "context")].weights,
+        core.adapters[("entity", "context")].residual_variance,
+        monitor.global_scale, monitor.interval_quantile, monitor.threshold,
+        shared_weights=core.shared_weights,
+        **kwargs,
+    )
+    rng = np.random.default_rng(83)
+    maximum_error = 0.0
+    ambiguous = 0
+    for index in range(2000):
+        observed = np.clip(rng.normal(0, 0.25, 2), -3, 3)
+        action = rng.uniform(-1, 1, 2)
+        health = np.ones(2)
+        if index % 97 in (10, 11, 12):
+            health[index % 2] = 0
+        expected = reference.observe(observed, action, health, learn=True)
+        fixed = q16.observe(observed, action, health, learn=True)
+        maximum_error = max(
+            maximum_error,
+            float(np.max(np.abs(expected.physical_predicted - fixed.physical_predicted))),
+        )
+        assert expected.update_applied == fixed.update_applied
+        ambiguous += int(expected.decision_ambiguous or fixed.decision_ambiguous)
+    assert maximum_error < 5e-3
+    assert ambiguous > 0
+    assert q16.saturations == 0
+    assert q16.int64_overflows == 0

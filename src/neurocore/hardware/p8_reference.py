@@ -32,10 +32,17 @@ class PortableP8Step:
     warmup: bool
     saturations: int = 0
     int64_overflows: int = 0
+    decision_ambiguous: bool = False
 
 
 class PortableP8Reference:
-    """Two-channel, two-action, three-tap P7 predictor plus static P8 monitor."""
+    """Two-channel P7 predictor plus static P8 monitor.
+
+    ``decision_margin=0`` preserves P8 behavior. A positive opt-in margin shifts
+    the alarm/event boundaries and blocks learning within one margin of either
+    shifted boundary. This explicitly abstains on ambiguous numerical decisions;
+    it is not a worst-case cross-precision equivalence proof.
+    """
 
     feature_dimensions = 15
     dimensions = 2
@@ -53,8 +60,12 @@ class PortableP8Reference:
         physical_weight: float = 0.25,
         float32: bool = False,
         shared_weights: object | None = None,
+        decision_margin: float = 0.0,
     ) -> None:
+        if decision_margin < 0:
+            raise ValueError("decision_margin must be nonnegative")
         self.dtype = np.float32 if float32 else np.float64
+        self.decision_margin = self._x(decision_margin)
         self.weights = np.asarray(weights, dtype=self.dtype).reshape(15, 2).copy()
         self.shared_weights = (
             np.zeros((15, 2), dtype=self.dtype)
@@ -120,7 +131,7 @@ class PortableP8Reference:
             self.initialized = True
             warmup = True
             evidence = self._x(0)
-            alarm = authorized = updated = False
+            alarm = authorized = updated = ambiguous = False
         else:
             features = np.concatenate((
                 np.ones(1, dtype=self.dtype), self.fast, self.medium, self.slow,
@@ -154,8 +165,22 @@ class PortableP8Reference:
             if np.any(healthy):
                 z = auxiliary_residual[healthy] / interval_scale[healthy]
                 evidence = self._x(math.sqrt(float(np.mean(z**2))))
-            alarm = bool(np.any(healthy) and evidence > self.threshold)
-            authorized = bool(learn and np.any(healthy) and not alarm)
+            alarm_boundary = self.threshold + self.decision_margin
+            event_boundary = self._x(1) + self.decision_margin
+            ambiguous = bool(
+                learn
+                and self.decision_margin > 0
+                and np.any(healthy)
+                and (
+                    abs(evidence - alarm_boundary) <= self.decision_margin
+                    or (
+                        self.learning_updates >= 8
+                        and abs(surprise - event_boundary) <= self.decision_margin
+                    )
+                )
+            )
+            alarm = bool(np.any(healthy) and evidence > alarm_boundary)
+            authorized = bool(learn and np.any(healthy) and not alarm and not ambiguous)
             if authorized:
                 rate = self._x(0.03) * health_array
                 self.residual_variance = np.maximum(
@@ -163,7 +188,7 @@ class PortableP8Reference:
                     + rate * np.maximum(residual**2, self._x(1e-4)),
                     self._x(1e-4),
                 )
-            updated = bool(authorized and (surprise > self._x(1) or self.learning_updates < 8))
+            updated = bool(authorized and (surprise > event_boundary or self.learning_updates < 8))
             if updated:
                 denominator = self._x(1e-4)
                 for value in features:
@@ -196,7 +221,8 @@ class PortableP8Reference:
         self.actions[1:] = self.actions[:-1]
         self.actions[0] = act
         return PortableP8Step(
-            predicted.copy(), auxiliary.copy(), float(evidence), alarm, authorized, updated, warmup
+            predicted.copy(), auxiliary.copy(), float(evidence), alarm, authorized, updated, warmup,
+            decision_ambiguous=ambiguous,
         )
 
 
@@ -213,7 +239,10 @@ class Q16P8Reference:
         *,
         physical_weight: float = 0.25,
         shared_weights: object | None = None,
+        decision_margin: float = 0.0,
     ) -> None:
+        if decision_margin < 0:
+            raise ValueError("decision_margin must be nonnegative")
         self.saturations = 0
         self.int64_overflows = 0
         self.weights = np.asarray([[self.q(value) for value in row] for row in np.asarray(weights).reshape(15, 2)], dtype=np.int32)
@@ -223,6 +252,7 @@ class Q16P8Reference:
         self.monitor_scale = np.asarray([self.q(value) for value in np.asarray(monitor_scale).reshape(2)], dtype=np.int32)
         self.interval_quantile = np.asarray([self.q(value) for value in np.asarray(interval_quantile).reshape(2)], dtype=np.int32)
         self.threshold = self.q(threshold)
+        self.decision_margin = self.q(decision_margin)
         self.physical_weight = self.q(physical_weight)
         self.fast = np.zeros(2, dtype=np.int32)
         self.medium = np.zeros(2, dtype=np.int32)
@@ -337,8 +367,22 @@ class Q16P8Reference:
         auxiliary_residual = self.mul_vector(np.asarray([self.sat(int(obs[c]) - int(auxiliary[c])) for c in range(2)], dtype=np.int32), health_array)
         z_values = [self.div(auxiliary_residual[c], interval_scale[c]) for c in range(2) if healthy[c]]
         evidence = math.sqrt(sum((value / Q_ONE) ** 2 for value in z_values) / len(z_values)) if z_values else 0.0
-        alarm = bool(z_values and evidence > self.threshold / Q_ONE)
-        authorized = bool(learn and np.any(healthy) and not alarm)
+        alarm_boundary = self.threshold + self.decision_margin
+        event_boundary = Q_ONE + self.decision_margin
+        ambiguous = bool(
+            learn
+            and self.decision_margin > 0
+            and np.any(healthy)
+            and (
+                abs(evidence - alarm_boundary / Q_ONE) <= self.decision_margin / Q_ONE
+                or (
+                    self.learning_updates >= 8
+                    and abs(surprise - event_boundary / Q_ONE) <= self.decision_margin / Q_ONE
+                )
+            )
+        )
+        alarm = bool(z_values and evidence > alarm_boundary / Q_ONE)
+        authorized = bool(learn and np.any(healthy) and not alarm and not ambiguous)
         if authorized:
             for channel in range(2):
                 rate = self.mul(self.q(0.03), int(health_array[channel]))
@@ -346,7 +390,7 @@ class Q16P8Reference:
                 self.residual_variance[channel] = max(self.q(1e-4), self.sat(
                     self.mul(Q_ONE - rate, self.residual_variance[channel]) + self.mul(rate, squared)
                 ))
-        updated = bool(authorized and (surprise > 1.0 or self.learning_updates < 8))
+        updated = bool(authorized and (surprise > event_boundary / Q_ONE or self.learning_updates < 8))
         if updated:
             denominator = self.q(1e-4)
             for value in features:
@@ -379,6 +423,7 @@ class Q16P8Reference:
         return PortableP8Step(
             predicted.astype(float) / Q_ONE, auxiliary.astype(float) / Q_ONE,
             evidence, alarm, authorized, updated, False, self.saturations, self.int64_overflows,
+            decision_ambiguous=ambiguous,
         )
 
     def mul_vector(self, left: Any, right: Any) -> np.ndarray:

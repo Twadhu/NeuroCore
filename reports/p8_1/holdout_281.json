@@ -1,0 +1,25 @@
+{
+  "schema": "neurocore.p8-1-robust-gate",
+  "trace": {
+    "model_seed": 281,
+    "observation_seed": 283,
+    "steps": 2000
+  },
+  "mechanism": "learning is blocked inside an explicit region around shifted alarm/event boundaries",
+  "results": [
+    {
+      "decision_margin": 0.01,
+      "model_seed": 281,
+      "observation_seed": 283,
+      "steps": 2000,
+      "maximum_prediction_error": 0.0002993716241607748,
+      "target": 0.005,
+      "pass": true,
+      "first_update_mismatch": null,
+      "ambiguous_observations": 34,
+      "fixed_updates": 295,
+      "saturations": 0,
+      "int64_overflows": 0
+    }
+  ]
+}

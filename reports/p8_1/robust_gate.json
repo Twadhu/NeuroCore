@@ -1,0 +1,51 @@
+{
+  "schema": "neurocore.p8-1-robust-gate",
+  "trace": "preserved P8 random-model seed 81 / observation seed 83, 2000 steps",
+  "mechanism": "learning is blocked inside an explicit region around shifted alarm/event boundaries",
+  "results": [
+    {
+      "decision_margin": 0.0,
+      "maximum_prediction_error": 0.06667607853931654,
+      "target": 0.005,
+      "pass": false,
+      "first_update_mismatch": 1705,
+      "ambiguous_observations": 0,
+      "fixed_updates": 234,
+      "saturations": 0,
+      "int64_overflows": 0
+    },
+    {
+      "decision_margin": 0.01,
+      "maximum_prediction_error": 0.00017292183121696975,
+      "target": 0.005,
+      "pass": true,
+      "first_update_mismatch": null,
+      "ambiguous_observations": 41,
+      "fixed_updates": 220,
+      "saturations": 0,
+      "int64_overflows": 0
+    },
+    {
+      "decision_margin": 0.05,
+      "maximum_prediction_error": 0.00020765636801554216,
+      "target": 0.005,
+      "pass": true,
+      "first_update_mismatch": null,
+      "ambiguous_observations": 136,
+      "fixed_updates": 202,
+      "saturations": 0,
+      "int64_overflows": 0
+    },
+    {
+      "decision_margin": 0.1,
+      "maximum_prediction_error": 0.05761694743104939,
+      "target": 0.005,
+      "pass": false,
+      "first_update_mismatch": 886,
+      "ambiguous_observations": 350,
+      "fixed_updates": 168,
+      "saturations": 0,
+      "int64_overflows": 0
+    }
+  ]
+}
