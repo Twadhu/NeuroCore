@@ -1,0 +1,18 @@
+{
+  "schema": "neurocore.p8-2-integer-authoritative-gate",
+  "mechanism": "Q16 executes first and supplies alarm, authorization, and update decisions to the floating reference",
+  "scope": "Decision agreement by construction; not a global numerical stability proof",
+  "result": {
+    "model_seed": 81,
+    "observation_seed": 83,
+    "steps": 2000,
+    "decision_margin_inside_q16_gate": 0.01,
+    "maximum_prediction_error": 0.00017292183121696975,
+    "target": 0.005,
+    "pass": true,
+    "decision_disagreements": 0,
+    "updates": 220,
+    "saturations": 0,
+    "int64_overflows": 0
+  }
+}

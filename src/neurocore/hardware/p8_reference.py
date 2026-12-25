@@ -41,7 +41,8 @@ class PortableP8Reference:
     ``decision_margin=0`` preserves P8 behavior. A positive opt-in margin shifts
     the alarm/event boundaries and blocks learning within one margin of either
     shifted boundary. This explicitly abstains on ambiguous numerical decisions;
-    it is not a worst-case cross-precision equivalence proof.
+    it is not a worst-case cross-precision equivalence proof. P8.2 callers may
+    instead supply one authoritative Q16 step so only arithmetic is replicated.
     """
 
     feature_dimensions = 15
@@ -116,6 +117,7 @@ class PortableP8Reference:
         health: object,
         *,
         learn: bool = False,
+        authoritative_step: PortableP8Step | None = None,
     ) -> PortableP8Step:
         obs = np.asarray(observed, dtype=self.dtype).reshape(2)
         act = np.asarray(action, dtype=self.dtype).reshape(2)
@@ -181,6 +183,12 @@ class PortableP8Reference:
             )
             alarm = bool(np.any(healthy) and evidence > alarm_boundary)
             authorized = bool(learn and np.any(healthy) and not alarm and not ambiguous)
+            if authoritative_step is not None:
+                # P8.2 single-source integer gate: only arithmetic is replicated;
+                # all learning-relevant decisions come from one Q16 authority.
+                alarm = authoritative_step.alarm
+                authorized = authoritative_step.learning_authorized
+                ambiguous = authoritative_step.decision_ambiguous
             if authorized:
                 rate = self._x(0.03) * health_array
                 self.residual_variance = np.maximum(
@@ -188,7 +196,11 @@ class PortableP8Reference:
                     + rate * np.maximum(residual**2, self._x(1e-4)),
                     self._x(1e-4),
                 )
-            updated = bool(authorized and (surprise > event_boundary or self.learning_updates < 8))
+            updated = (
+                authoritative_step.update_applied
+                if authoritative_step is not None
+                else bool(authorized and (surprise > event_boundary or self.learning_updates < 8))
+            )
             if updated:
                 denominator = self._x(1e-4)
                 for value in features:
