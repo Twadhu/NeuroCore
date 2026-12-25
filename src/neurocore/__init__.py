@@ -44,6 +44,7 @@ from .network import (
     ReadoutSpec,
     STDPConfig,
 )
+from .physical_intelligence import EventPrediction, EventPredictiveMemory
 from .physical_prediction import ActionPhysicalPredictionCircuit, PhysicalPrediction
 from .prediction import Forecast, LinearTrend
 from .safety import (
@@ -70,6 +71,8 @@ __all__ = [
     "CompiledNetwork",
     "ContextMatch",
     "ContextMemory",
+    "EventPrediction",
+    "EventPredictiveMemory",
     "FixedPointLIFCore",
     "FixedPointSpike",
     "Forecast",
