@@ -1,0 +1,153 @@
+{
+  "scope": "Synthetic scalar relaxation and reference-channel bounds, not actual motor, not Mission 06. No threshold or seed tuning using final results.",
+  "preregistration_sha256": "3754ccc3b9b87ecf1ac2e5af09097df36965aa8492e4a1b6650be6c86ed088af",
+  "host": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+    "cpu": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "unit_tests": {
+    "run": 31,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "test_expired_frame_after_grant (test_contract_extras.Extra.test_expired_frame_after_grant) ... ok\ntest_full_capacity (test_contract_extras.Extra.test_full_capacity) ... ok\ntest_interval_containment (test_contract_extras.Extra.test_interval_containment) ... ok\ntest_temporal_raw_frame_is_immutable (test_contract_extras.Extra.test_temporal_raw_frame_is_immutable) ... ok\ntest_authorized_event_replay (test_runtime.Tests.test_authorized_event_replay) ... ok\ntest_bad_temporal_fails_closed (test_runtime.Tests.test_bad_temporal_fails_closed) ... ok\ntest_checkpoint_and_external_watermark (test_runtime.Tests.test_checkpoint_and_external_watermark) ... ok\ntest_chunk_equivalence_and_replay (test_runtime.Tests.test_chunk_equivalence_and_replay) ... ok\ntest_context_isolation_and_continuity (test_runtime.Tests.test_context_isolation_and_continuity) ... ok\ntest_contradiction (test_runtime.Tests.test_contradiction) ... ok\ntest_evidence_readonly (test_runtime.Tests.test_evidence_readonly) ... ok\ntest_healthy (test_runtime.Tests.test_healthy) ... ok\ntest_hypothesis_capacity (test_runtime.Tests.test_hypothesis_capacity) ... ok\ntest_investigation_reject_and_allow_advisory (test_runtime.Tests.test_investigation_reject_and_allow_advisory) ... ok\ntest_known_and_unknown (test_runtime.Tests.test_known_and_unknown) ... ok\ntest_learning_requires_external_authorization_and_scope (test_runtime.Tests.test_learning_requires_external_authorization_and_scope) ... ok\ntest_machine_capacity (test_runtime.Tests.test_machine_capacity) ... ok\ntest_maintenance_and_recovery (test_runtime.Tests.test_maintenance_and_recovery) ... ok\ntest_missing_stale (test_runtime.Tests.test_missing_stale) ... ok\ntest_missing_unknown_context (test_runtime.Tests.test_missing_unknown_context) ... ok\ntest_new_fault_invalidates_recovery (test_runtime.Tests.test_new_fault_invalidates_recovery) ... ok\ntest_no_automatic_learning (test_runtime.Tests.test_no_automatic_learning) ... ok\ntest_numerical_invalid (test_runtime.Tests.test_numerical_invalid) ... ok\ntest_persistence_across_context_and_disappearance (test_runtime.Tests.test_persistence_across_context_and_disappearance) ... ok\ntest_raw_screen_independent (test_runtime.Tests.test_raw_screen_independent) ... ok\ntest_reject_stale_and_gap (test_runtime.Tests.test_reject_stale_and_gap) ... ok\ntest_repeated_fault_no_absorption (test_runtime.Tests.test_repeated_fault_no_absorption) ... ok\ntest_rollback_shadow_preserves_evidence (test_runtime.Tests.test_rollback_shadow_preserves_evidence) ... ok\ntest_shadow_bounds (test_runtime.Tests.test_shadow_bounds) ... ok\ntest_state_isolation (test_runtime.Tests.test_state_isolation) ... ok\ntest_temporal_veto_only (test_runtime.Tests.test_temporal_veto_only) ... ok\n\n----------------------------------------------------------------------\nRan 31 tests in 0.161s\n\nOK\n"
+  },
+  "integer_parity": {
+    "cases": 10000,
+    "seed": 70207,
+    "statuses": {
+      "3": 1630,
+      "1": 5240,
+      "2": 2796,
+      "0": 334
+    },
+    "mismatch_count": 0,
+    "mismatches": []
+  },
+  "host_kernel": {
+    "frames_per_repeat": 200000,
+    "c_cpu_seconds": [
+      0.002406,
+      0.002709,
+      0.002606,
+      0.003257,
+      0.004669
+    ],
+    "c_median_cpu_seconds": 0.002709,
+    "python_wall": {
+      "seconds": [
+        0.7513404530000116,
+        0.9014369480000823,
+        0.945241569000018,
+        0.8308632380000063,
+        0.7031693630000291
+      ],
+      "median_seconds": 0.8308632380000063
+    },
+    "checksum_python": 473237,
+    "checksums_c": [
+      473237,
+      473237,
+      473237,
+      473237,
+      473237
+    ],
+    "ubsan_benchmark": {
+      "frames": 200000,
+      "cpu_seconds": 0.002994,
+      "checksum": 473237,
+      "result_struct_bytes": 32
+    },
+    "object_size_tool": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    571\t      0\t      0\t    571\t    23b\t/tmp/tmphhq25ecj/m7.o\n",
+    "result_struct_bytes": 32,
+    "timing_note": "C process CPU time vs Python elapsed wall time; not a matched acceleration factor or WCET. UBSan only on benchmark workload."
+  },
+  "shared_state_ablation": {
+    "frames": 1200,
+    "readers": 3,
+    "shared_kernel_calls": 1200,
+    "replicated_kernel_calls": 3600,
+    "identical_outputs": true,
+    "shared": {
+      "seconds": [
+        0.004603556999995817,
+        0.005424640999990515,
+        0.005109636000042883,
+        0.004946443999983785,
+        0.004582116000051428
+      ],
+      "median_seconds": 0.004946443999983785
+    },
+    "replicated": {
+      "seconds": [
+        0.01685107599996627,
+        0.017746169999895756,
+        0.014472509000029277,
+        0.027208109999946828,
+        0.013886041999967347
+      ],
+      "median_seconds": 0.01685107599996627
+    },
+    "scope": "Matched numerical subpath only; identical initial interval supplied. Not a whole-system speedup."
+  },
+  "protected_memory_ablation": {
+    "frames": 100,
+    "protected_fault_frames": 100,
+    "denied_learning": 100,
+    "anchor_final": [
+      0,
+      0
+    ],
+    "shadow_final": [
+      0,
+      0
+    ],
+    "naive_comparator_fault_frames": 17,
+    "naive_comparator_final_offset": 25,
+    "naive_first_hidden_frame_zero_based": 17,
+    "scope": "Demonstration of the failure mode of an unrestricted point-reference update, not a matched diagnostic accuracy comparison."
+  },
+  "runtime_host": {
+    "frames": 1200,
+    "wall": {
+      "seconds": [
+        0.18347375600001214,
+        0.19088686399993549,
+        0.16217186999995192,
+        0.1557819910000262,
+        0.15593905399998675
+      ],
+      "median_seconds": 0.16217186999995192
+    },
+    "checkpoint_bytes_single": 2085,
+    "repeat_deterministic": true,
+    "python_tracemalloc_peak_bytes": 15294,
+    "tracemalloc_current_bytes": 4238,
+    "filled_capacity_checkpoint_bytes": 16479,
+    "checkpoint_limit_bytes": 262144,
+    "receipt_slots_per_machine": 8,
+    "note": "tracemalloc excludes interpreter/native allocations; not static C memory."
+  },
+  "acceptance": {
+    "checks": {
+      "tests": true,
+      "parity": true,
+      "checksum": true,
+      "shared_equal": false,
+      "protected": true,
+      "bounded_checkpoint": true,
+      "replay": true
+    },
+    "passed": false,
+    "not_tested": [
+      "real motors",
+      "physical investigations",
+      "Mission 06 temporal laws",
+      "MCU/FPGA/ASIC",
+      "general fault identifiability",
+      "production authorization"
+    ]
+  }
+}

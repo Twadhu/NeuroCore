@@ -1,0 +1,128 @@
+{
+  "checks": {
+    "tests": true,
+    "parity": true,
+    "checksum": true,
+    "shared_equal": false,
+    "protected": true,
+    "bounded_checkpoint": true,
+    "replay": true
+  },
+  "tests": 31,
+  "parity": {
+    "cases": 10000,
+    "seed": 70207,
+    "statuses": {
+      "3": 1630,
+      "1": 5240,
+      "2": 2796,
+      "0": 334
+    },
+    "mismatch_count": 0,
+    "mismatches": []
+  },
+  "shared": {
+    "frames": 1200,
+    "readers": 3,
+    "shared_kernel_calls": 1200,
+    "replicated_kernel_calls": 3600,
+    "identical_outputs": true,
+    "shared": {
+      "seconds": [
+        0.004603556999995817,
+        0.005424640999990515,
+        0.005109636000042883,
+        0.004946443999983785,
+        0.004582116000051428
+      ],
+      "median_seconds": 0.004946443999983785
+    },
+    "replicated": {
+      "seconds": [
+        0.01685107599996627,
+        0.017746169999895756,
+        0.014472509000029277,
+        0.027208109999946828,
+        0.013886041999967347
+      ],
+      "median_seconds": 0.01685107599996627
+    },
+    "scope": "Matched numerical subpath only; identical initial interval supplied. Not a whole-system speedup."
+  },
+  "protected": {
+    "frames": 100,
+    "protected_fault_frames": 100,
+    "denied_learning": 100,
+    "anchor_final": [
+      0,
+      0
+    ],
+    "shadow_final": [
+      0,
+      0
+    ],
+    "naive_comparator_fault_frames": 17,
+    "naive_comparator_final_offset": 25,
+    "naive_first_hidden_frame_zero_based": 17,
+    "scope": "Demonstration of the failure mode of an unrestricted point-reference update, not a matched diagnostic accuracy comparison."
+  },
+  "runtime": {
+    "frames": 1200,
+    "wall": {
+      "seconds": [
+        0.18347375600001214,
+        0.19088686399993549,
+        0.16217186999995192,
+        0.1557819910000262,
+        0.15593905399998675
+      ],
+      "median_seconds": 0.16217186999995192
+    },
+    "checkpoint_bytes_single": 2085,
+    "repeat_deterministic": true,
+    "python_tracemalloc_peak_bytes": 15294,
+    "tracemalloc_current_bytes": 4238,
+    "filled_capacity_checkpoint_bytes": 16479,
+    "checkpoint_limit_bytes": 262144,
+    "receipt_slots_per_machine": 8,
+    "note": "tracemalloc excludes interpreter/native allocations; not static C memory."
+  },
+  "host_kernel": {
+    "frames_per_repeat": 200000,
+    "c_cpu_seconds": [
+      0.002406,
+      0.002709,
+      0.002606,
+      0.003257,
+      0.004669
+    ],
+    "c_median_cpu_seconds": 0.002709,
+    "python_wall": {
+      "seconds": [
+        0.7513404530000116,
+        0.9014369480000823,
+        0.945241569000018,
+        0.8308632380000063,
+        0.7031693630000291
+      ],
+      "median_seconds": 0.8308632380000063
+    },
+    "checksum_python": 473237,
+    "checksums_c": [
+      473237,
+      473237,
+      473237,
+      473237,
+      473237
+    ],
+    "ubsan_benchmark": {
+      "frames": 200000,
+      "cpu_seconds": 0.002994,
+      "checksum": 473237,
+      "result_struct_bytes": 32
+    },
+    "object_size_tool": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    571\t      0\t      0\t    571\t    23b\t/tmp/tmphhq25ecj/m7.o\n",
+    "result_struct_bytes": 32,
+    "timing_note": "C process CPU time vs Python elapsed wall time; not a matched acceleration factor or WCET. UBSan only on benchmark workload."
+  }
+}

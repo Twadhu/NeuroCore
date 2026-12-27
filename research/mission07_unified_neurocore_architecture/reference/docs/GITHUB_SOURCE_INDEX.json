@@ -1,0 +1,202 @@
+[
+  {
+    "path": "src/neurocore/api/runtime.py",
+    "ref": "7d894a93882b1b7a214ec15f4d47e9252b1a32f8",
+    "blob": "6ad80143681ec359a18024c7e84337e045a08ddd",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/NeuroCore/blob/7d894a93882b1b7a214ec15f4d47e9252b1a32f8/src/neurocore/api/runtime.py",
+    "fetched_text_sha256": "5f74de5b7de5d1dc4010e872b3d92de5b35d07311ed5b24b1fb357f28237709c"
+  },
+  {
+    "path": "src/neurocore/api/contracts.py",
+    "ref": "7d894a93882b1b7a214ec15f4d47e9252b1a32f8",
+    "blob": "896d93cfa7ddf73ab8ccaab1a116e1ea592929b2",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/NeuroCore/blob/7d894a93882b1b7a214ec15f4d47e9252b1a32f8/src/neurocore/api/contracts.py",
+    "fetched_text_sha256": "f7eb5173fc419bf86fd63e4f5ced524f2aa4e9b6e77961bab6cfcc68f6f09148"
+  },
+  {
+    "path": "src/neurocore/backends/numpy.py",
+    "ref": "7d894a93882b1b7a214ec15f4d47e9252b1a32f8",
+    "blob": "e62f9cbf02e82aeaaf5723e9b2064548607d9ec0",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/NeuroCore/blob/7d894a93882b1b7a214ec15f4d47e9252b1a32f8/src/neurocore/backends/numpy.py",
+    "fetched_text_sha256": "ab2c31e27f6e049c146ba7581de55247001e74b0e69412920150f814d97a899d"
+  },
+  {
+    "path": "src/neurocore/hardware/quantized.py",
+    "ref": "aa4f16539778e7483a8fd8e8056a1aa3f99264e6",
+    "blob": "fee80d7e375a22bd6fbe6f623b5991836a5ddd43",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/NeuroCore/blob/aa4f16539778e7483a8fd8e8056a1aa3f99264e6/src/neurocore/hardware/quantized.py",
+    "fetched_text_sha256": "2f558bab45f5aadaff2ddfb9f5c4bf4a5a6df1441a0890a39ccb7763d07ef0e2"
+  },
+  {
+    "path": "experiments/results/p4_hardware_feasibility.json",
+    "ref": "aa4f16539778e7483a8fd8e8056a1aa3f99264e6",
+    "blob": "38d2dc6774752aa76177459c5bccbb916fd4026e",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/NeuroCore/blob/aa4f16539778e7483a8fd8e8056a1aa3f99264e6/experiments/results/p4_hardware_feasibility.json",
+    "fetched_text_sha256": "ef8618d660be07f642664cf20b6b485a7e69aa9432c7c2cb6ef4a84821035330"
+  },
+  {
+    "path": "src/neurocore/physical_prediction.py",
+    "ref": "6b56e271e8b8cfda954ad0be1a803051e2d5241d",
+    "blob": "ee17b9234fe258ae1caf7887dfdd6f8e6d607877",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/NeuroCore/blob/6b56e271e8b8cfda954ad0be1a803051e2d5241d/src/neurocore/physical_prediction.py",
+    "fetched_text_sha256": "e161607a8df1919bc0df5e94763599861b7f68a34b6d655d1f916bbf5c5930e3"
+  },
+  {
+    "path": "src/neurocore/physical_intelligence.py",
+    "ref": "6b233e77c332c06ec8591142c26aac01e4351b3a",
+    "blob": "03aedd720e6cb79c68e26682c5b0b37391beb546",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/NeuroCore/blob/6b233e77c332c06ec8591142c26aac01e4351b3a/src/neurocore/physical_intelligence.py",
+    "fetched_text_sha256": "775652e1c7a9e46a7fe55c4c376927ee3124982991f4449ab4f62dfc147d86fc"
+  },
+  {
+    "path": "docs/P7_EVENT_PREDICTIVE_MEMORY.md",
+    "ref": "6b233e77c332c06ec8591142c26aac01e4351b3a",
+    "blob": "0f9d1ac866aedcb8c60c8d8fedfc404c3fb0a2e3",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/NeuroCore/blob/6b233e77c332c06ec8591142c26aac01e4351b3a/docs/P7_EVENT_PREDICTIVE_MEMORY.md",
+    "fetched_text_sha256": "205881a6f8187c1fb1cd7c20310d1fa6850442c0033a3102e57ad38152bd6435"
+  },
+  {
+    "path": "src/neurocore/reliability.py",
+    "ref": "8fb89f75bd8cb51ee0c2e3b95b215cb2b475d309",
+    "blob": "8db5aaff405f7c894e2fad8d4f52c93264457c69",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/NeuroCore/blob/8fb89f75bd8cb51ee0c2e3b95b215cb2b475d309/src/neurocore/reliability.py",
+    "fetched_text_sha256": "43b7ceefc0eadb6f6effe8e7f1e3e7cbb71305a44a0d8e580175c4120a1c9906"
+  },
+  {
+    "path": "docs/P8_INTEGRATION_CONTRACT.md",
+    "ref": "8fb89f75bd8cb51ee0c2e3b95b215cb2b475d309",
+    "blob": "b31b833ee179c89365bca326b151ffd097d0ef37",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/NeuroCore/blob/8fb89f75bd8cb51ee0c2e3b95b215cb2b475d309/docs/P8_INTEGRATION_CONTRACT.md",
+    "fetched_text_sha256": "6267f4593828fb0f8f4e340893104b20859946e0c4ece3be96b913636aebddb2"
+  },
+  {
+    "path": "embedded/p8_q16.c",
+    "ref": "8fb89f75bd8cb51ee0c2e3b95b215cb2b475d309",
+    "blob": "63dcc0e4d3c41b5fdeb9c9af79d1cc789c33c566",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/NeuroCore/blob/8fb89f75bd8cb51ee0c2e3b95b215cb2b475d309/embedded/p8_q16.c",
+    "fetched_text_sha256": "d90828492ba4d29b47fb93ca37cb1713377ff72fdacbb0453daa26e209b1ef3f"
+  },
+  {
+    "path": "src/neurocore/hardware/p8_reference.py",
+    "ref": "d4efad668c08187590be338da40b71bea06e7530",
+    "blob": "f56837aa88faade0283e7e58de99d5a7b5fe0654",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/NeuroCore/blob/d4efad668c08187590be338da40b71bea06e7530/src/neurocore/hardware/p8_reference.py",
+    "fetched_text_sha256": "245b514d6657250e4497ed244e1a142666c6da7bbab73871bb151d5599cb01e1"
+  },
+  {
+    "path": "src/neurocore/anchored.py",
+    "ref": "ef444a1d25f5911923c93a3e8bfa922c6b21eca3",
+    "blob": "3cd9563db16fe2a7f32a5a9b2512165e8e0002ab",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/NeuroCore/blob/ef444a1d25f5911923c93a3e8bfa922c6b21eca3/src/neurocore/anchored.py",
+    "fetched_text_sha256": "a5bc286ed3eed654c383e3f7859bee260ee2f0dfef3352dc88bed5263de98e16"
+  },
+  {
+    "path": "docs/P8_3_REPORT.md",
+    "ref": "8246085b2e4ac8978a44e77297030b1abdbf66bf",
+    "blob": "3437eaf6ea87a077078ce18732b91740f293d9ec",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/PulseTech/blob/8246085b2e4ac8978a44e77297030b1abdbf66bf/docs/P8_3_REPORT.md",
+    "fetched_text_sha256": "e4ccd99723299e39668d6478da954a6aa0d59193aa81aa821ba88627445d026f"
+  },
+  {
+    "path": "docs/research/UNIFIED_NEUROCORE_ARCHITECTURE.md",
+    "ref": "05867a1a615395f05848e00980de66f5bd014259",
+    "blob": "daccbf868e7fd738cbfe3a3a7afa855704793ce4",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/PulseTech/blob/05867a1a615395f05848e00980de66f5bd014259/docs/research/UNIFIED_NEUROCORE_ARCHITECTURE.md",
+    "fetched_text_sha256": "6fdea794d72df681989e39561961b4dc3c0856277ee6374726f2ba5712a27bd8"
+  },
+  {
+    "path": "docs/research/P7_P8_SCIENTIFIC_POSTMORTEM.md",
+    "ref": "05867a1a615395f05848e00980de66f5bd014259",
+    "blob": "f0941323af11da17694ac5839e6d3e292acb49c1",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/PulseTech/blob/05867a1a615395f05848e00980de66f5bd014259/docs/research/P7_P8_SCIENTIFIC_POSTMORTEM.md",
+    "fetched_text_sha256": "366658bdde2ab4cf7d8ef47f6c6518873ac8e5f759699ecca165500e6f14691c"
+  },
+  {
+    "path": "docs/INDEPENDENT_ANCHORED_STUDY.md",
+    "ref": "05867a1a615395f05848e00980de66f5bd014259",
+    "blob": "7d3dbaafc2b6ffe4bde9b4e16f5208e679046070",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/PulseTech/blob/05867a1a615395f05848e00980de66f5bd014259/docs/INDEPENDENT_ANCHORED_STUDY.md",
+    "fetched_text_sha256": "e1ec108d5c14fb183ac73314d317dc1b72d24f6397f2a1e77c0b4d1d044378b8"
+  },
+  {
+    "path": "src/machinepulse/anchored/motor_monitor.py",
+    "ref": "05867a1a615395f05848e00980de66f5bd014259",
+    "blob": "64301a08d7d55983b9acdf3fcf6019703c5c0755",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/PulseTech/blob/05867a1a615395f05848e00980de66f5bd014259/src/machinepulse/anchored/motor_monitor.py",
+    "fetched_text_sha256": "10393d8d0fcee5046eb4f40949ad8b10b601e45ad5b84cc176135b45bcce5ccc"
+  },
+  {
+    "path": "docs/research/independent/GITHUB_INTEGRATION_GUIDE.md",
+    "ref": "05867a1a615395f05848e00980de66f5bd014259",
+    "blob": "8afbe47461e5b21c640164aaf3c4646918ae51c5",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/PulseTech/blob/05867a1a615395f05848e00980de66f5bd014259/docs/research/independent/GITHUB_INTEGRATION_GUIDE.md",
+    "fetched_text_sha256": "1498c4c4b17f6283f71ac1f2c80e8fc58cf51c970444e126fd78f8563ef83276"
+  },
+  {
+    "path": "docs/research/P11_PHYSICAL_MODEL_CORRECTIONS.md",
+    "ref": "a670b9da9eb8ad3d1a977cea0bd6ffad4a20c3f2",
+    "blob": "8c788ef3a7802f489c316d34aa1ed0719e17af36",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/PulseTech/blob/a670b9da9eb8ad3d1a977cea0bd6ffad4a20c3f2/docs/research/P11_PHYSICAL_MODEL_CORRECTIONS.md",
+    "fetched_text_sha256": "44e5308bf241fb76093a3101f35e9cae7e76e7f061c8785c2489a7328441f331"
+  },
+  {
+    "path": "research/active_physical_intelligence/extracted/report_assets/Active_Physical_Intelligence_Research_Report.md",
+    "ref": "8fa6ca7a977672507fd8afa085472b041d1a6b42",
+    "blob": "5c2262a98419cb21ff3f72d0f8da759bc2d4ccfa",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/PulseTech/blob/8fa6ca7a977672507fd8afa085472b041d1a6b42/research/active_physical_intelligence/extracted/report_assets/Active_Physical_Intelligence_Research_Report.md",
+    "fetched_text_sha256": "96001c42e068871f408b92cd59eac59c2361dcc656eab84c25ade9d7cae0de5b"
+  },
+  {
+    "path": "research/active_physical_intelligence/originals/GITHUB_INTEGRATION.md",
+    "ref": "8fa6ca7a977672507fd8afa085472b041d1a6b42",
+    "blob": "6ef500e49d2c508658823236ad4bc659d81d63ae",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/PulseTech/blob/8fa6ca7a977672507fd8afa085472b041d1a6b42/research/active_physical_intelligence/originals/GITHUB_INTEGRATION.md",
+    "fetched_text_sha256": "fde0fafc3a9f4310c4dc8b018df1b7656d6be233fd1af3d94633353c14c61123"
+  },
+  {
+    "path": "research/active_physical_intelligence/extracted/source/active-physical-intelligence/src/seek/infer.py",
+    "ref": "8fa6ca7a977672507fd8afa085472b041d1a6b42",
+    "blob": "0db3d01f8320f091c0d04f5416127ff38164cf53",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/PulseTech/blob/8fa6ca7a977672507fd8afa085472b041d1a6b42/research/active_physical_intelligence/extracted/source/active-physical-intelligence/src/seek/infer.py",
+    "fetched_text_sha256": "c3b9962858d3dc4ad16839c7d76f3cff913032baf69cc6fdf86b663ca18edf3e"
+  },
+  {
+    "path": "research/active_physical_intelligence/extracted/source/active-physical-intelligence/src/seek/policies.py",
+    "ref": "8fa6ca7a977672507fd8afa085472b041d1a6b42",
+    "blob": "06d4830c6a90c332d8a416701ea981d77122bc8f",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/PulseTech/blob/8fa6ca7a977672507fd8afa085472b041d1a6b42/research/active_physical_intelligence/extracted/source/active-physical-intelligence/src/seek/policies.py",
+    "fetched_text_sha256": "d61fb81f7eebace499f1a79a135aabea7398569b80570fd1bb7fe39558cdd2ff"
+  },
+  {
+    "path": "research/active_physical_intelligence/extracted/source/active-physical-intelligence/src/seek/safety.py",
+    "ref": "8fa6ca7a977672507fd8afa085472b041d1a6b42",
+    "blob": "4cd77e76f0a400c487b80c39b78d9845161abb45",
+    "err": false,
+    "source_url": "https://github.com/Twadhu/PulseTech/blob/8fa6ca7a977672507fd8afa085472b041d1a6b42/research/active_physical_intelligence/extracted/source/active-physical-intelligence/src/seek/safety.py",
+    "fetched_text_sha256": "3ffb696b0f44ba135c2874ae018576babca25f9060873828fa2c88621f846971"
+  }
+]
