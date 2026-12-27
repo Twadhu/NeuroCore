@@ -1,0 +1,1482 @@
+[
+  {
+    "file": "active-physical-intelligence_source.zip",
+    "sha256": "c8103331eb5eba31937f9ef52336af99c815bdc420eb4f72c05f2966ae73295d",
+    "archive_crc_pass": true,
+    "members": 52,
+    "modules": [
+      {
+        "member": "active-physical-intelligence/experiments/analyse.py",
+        "sha256": "fc4961547d0f6e7b7336c3512371e340b3302b449cf631063ad7e70e4f5226ab",
+        "top_level_definitions": [
+          "join",
+          "paired",
+          "scenarios",
+          "main"
+        ],
+        "lines": 119
+      },
+      {
+        "member": "active-physical-intelligence/experiments/certificate.py",
+        "sha256": "a53941e98904029aab4af89f9ea1484c5a9dd660dcad511ad961b9155496a8cb",
+        "top_level_definitions": [
+          "start",
+          "as_machine",
+          "bound",
+          "predict",
+          "advice"
+        ],
+        "lines": 200
+      },
+      {
+        "member": "active-physical-intelligence/experiments/compact.py",
+        "sha256": "3693c6588c3caad36358f0cb989195706f7e9a7b9ad6a25213f87b45d02cbd0d",
+        "top_level_definitions": [
+          "Compact",
+          "job"
+        ],
+        "lines": 102
+      },
+      {
+        "member": "active-physical-intelligence/experiments/distinctions.py",
+        "sha256": "69324e406e5c4f46a43e7d7c4906703bfd93dd4596f786d3b9d90f63163438f4",
+        "top_level_definitions": [
+          "job"
+        ],
+        "lines": 107
+      },
+      {
+        "member": "active-physical-intelligence/experiments/falsifier.py",
+        "sha256": "7b782760902bba6f59d0f5ff3d7e3208b9ff814ed32c165e6504eb9d39e8813d",
+        "top_level_definitions": [
+          "job"
+        ],
+        "lines": 53
+      },
+      {
+        "member": "active-physical-intelligence/experiments/figures.py",
+        "sha256": "babe3ec08e9e3806788cc24e18a17089b41ec6c06f41fd018f30e6e3c43f5e1b",
+        "top_level_definitions": [
+          "save",
+          "tradeoff",
+          "scenarios",
+          "separation",
+          "synergy",
+          "certificate"
+        ],
+        "lines": 120
+      },
+      {
+        "member": "active-physical-intelligence/experiments/followup.py",
+        "sha256": "03233adca954430a31b9fd949687a0a6a0cae7062058e7c8966fe4443e2d201e",
+        "top_level_definitions": [
+          "compare"
+        ],
+        "lines": 34
+      },
+      {
+        "member": "active-physical-intelligence/experiments/posthoc.py",
+        "sha256": "ebfcf54684aa87db09d6357d577d079cfc76c6f0d6e568e8abd35a554a609d97",
+        "top_level_definitions": [
+          "anchor",
+          "heat"
+        ],
+        "lines": 53
+      },
+      {
+        "member": "active-physical-intelligence/experiments/run.py",
+        "sha256": "fa1e367ead33b19b209b673a00382b67497a5488fcd9a02db0c67948df560528",
+        "top_level_definitions": [
+          "job",
+          "parse"
+        ],
+        "lines": 92
+      },
+      {
+        "member": "active-physical-intelligence/experiments/summarise.py",
+        "sha256": "3619b1c6072d8f2f911f9bdff7b00a381e639097105a24d04a03e87a3e69c16c",
+        "top_level_definitions": [
+          "score",
+          "table",
+          "show"
+        ],
+        "lines": 53
+      },
+      {
+        "member": "active-physical-intelligence/src/seek/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "top_level_definitions": [],
+        "lines": 0
+      },
+      {
+        "member": "active-physical-intelligence/src/seek/infer.py",
+        "sha256": "22d90fa87ee73f8c6741da5b06bbf73c5d52a3c4638855ae8a904419141f8572",
+        "top_level_definitions": [
+          "cause_set",
+          "Anchor",
+          "Data",
+          "solve",
+          "Belief",
+          "advance",
+          "compare",
+          "commission",
+          "run"
+        ],
+        "lines": 219
+      },
+      {
+        "member": "active-physical-intelligence/src/seek/menu.py",
+        "sha256": "d16086e013fdc9dcdafb0e02df42a50eda4b3a36760a8ea066a33f23477ed007",
+        "top_level_definitions": [
+          "Experiment",
+          "hold",
+          "dither",
+          "menu"
+        ],
+        "lines": 75
+      },
+      {
+        "member": "active-physical-intelligence/src/seek/model.py",
+        "sha256": "c9134cc5ee73c4d4e7cde658d0ccfc1187b2b1aef9b86ae9a2945c890424dd29",
+        "top_level_definitions": [
+          "_forward",
+          "Setup",
+          "noise_covariance"
+        ],
+        "lines": 201
+      },
+      {
+        "member": "active-physical-intelligence/src/seek/plant.py",
+        "sha256": "31854e69de66476cb92523888c623807c32e69dba81110c6185d7164abedf3b5",
+        "top_level_definitions": [
+          "_run",
+          "Machine",
+          "coloured",
+          "draw_machine"
+        ],
+        "lines": 155
+      },
+      {
+        "member": "active-physical-intelligence/src/seek/policies.py",
+        "sha256": "b800359dc16189ee18915e1d6f2f802fdbf963e0dcefee420f190b73d9f864e5",
+        "top_level_definitions": [
+          "cost_of",
+          "State",
+          "survivors",
+          "Witness",
+          "Passive",
+          "Fixed",
+          "Heuristic",
+          "Cheapest",
+          "DOptimal",
+          "Greedy",
+          "policies",
+          "verdict",
+          "entropy",
+          "passive_phase",
+          "investigate"
+        ],
+        "lines": 299
+      },
+      {
+        "member": "active-physical-intelligence/src/seek/safety.py",
+        "sha256": "8b123186e3435aa241c5944cc13bce8c8fa71e853be67be62ef0f704bc789580",
+        "top_level_definitions": [
+          "Envelope",
+          "screen",
+          "duty_warning",
+          "Proposal"
+        ],
+        "lines": 79
+      },
+      {
+        "member": "active-physical-intelligence/src/seek/study.py",
+        "sha256": "cebf3af4f69c81a1478e72f3b51b296a76abb19036e4a84dfd345f1284c02712",
+        "top_level_definitions": [
+          "commissioned",
+          "episode",
+          "fork"
+        ],
+        "lines": 76
+      },
+      {
+        "member": "active-physical-intelligence/src/seek/witness.py",
+        "sha256": "36b3532294e33011cd6db69e3bf94a89a872b3ef96d97cf50c4c1b161a49ccb2",
+        "top_level_definitions": [
+          "Pair",
+          "make_pair",
+          "Plan",
+          "cover",
+          "plan"
+        ],
+        "lines": 99
+      },
+      {
+        "member": "active-physical-intelligence/tests/conftest.py",
+        "sha256": "8c75b617726556b77f7765ea7fb2d37a0203fddb8c336687122f0030b78f3bf9",
+        "top_level_definitions": [],
+        "lines": 4
+      },
+      {
+        "member": "active-physical-intelligence/tests/test_seek.py",
+        "sha256": "e9537143313fb66a32682ba6741af084a10a54f2041fa08630865cfaa6666997",
+        "top_level_definitions": [
+          "clean_machine",
+          "test_plant_conserves_energy",
+          "test_inductive_voltage_is_present",
+          "test_cooling_changes_temperature_not_load_current",
+          "test_inference_model_matches_plant_when_physics_agree",
+          "test_encoder_gauge_holds_in_the_simulator",
+          "random_pairs",
+          "test_witness_value_is_the_predictive_mahalanobis_distance",
+          "test_planner_is_exact",
+          "test_two_useless_experiments_can_be_decisive_together",
+          "test_separation_never_falls_when_evidence_is_added",
+          "test_proposal_cannot_authorise_itself",
+          "test_envelope_removes_hot_experiments",
+          "test_investigation_is_deterministic",
+          "test_commissioning_measures_the_magnet_temperature_law",
+          "test_warning_when_normal_duty_overheats",
+          "test_screen_allows_for_an_encoder_that_reads_low"
+        ],
+        "lines": 199
+      },
+      {
+        "member": "active-physical-intelligence/verify/exact_rank.py",
+        "sha256": "a7820c7b7cc0b552365135a88ebc7b8610a636d9773c31a6df97d9e665ddce86",
+        "top_level_definitions": [
+          "mul",
+          "outputs",
+          "rank",
+          "jacobian",
+          "identifiable"
+        ],
+        "lines": 173
+      },
+      {
+        "member": "active-physical-intelligence/verify/symbolic.py",
+        "sha256": "6a58954872905bb32029246ee6d5e6057c6127a4f9c93897faf685fa006ce2de",
+        "top_level_definitions": [
+          "check",
+          "residuals"
+        ],
+        "lines": 106
+      }
+    ]
+  },
+  {
+    "file": "Open_World_Round2_Code.zip",
+    "sha256": "3d11b800e5777fd75dd5d6b9344f04c3e0a52da449ffb5e28041fc37d41ac9f6",
+    "archive_crc_pass": true,
+    "members": 113,
+    "modules": [
+      {
+        "member": "open_world_round2/experiments/bound_discrepancy.py",
+        "sha256": "427f4fd8f7c7f745846fddfaea865594d4429f2dbd15f3b749f96b172dfe2212",
+        "top_level_definitions": [
+          "as_machine",
+          "case"
+        ],
+        "lines": 103
+      },
+      {
+        "member": "open_world_round2/experiments/compare.py",
+        "sha256": "c8ac95a0ff98a5236312dac89ffbec7eeea951c4874684a6d85838d6ea1ff95a",
+        "top_level_definitions": [],
+        "lines": 10
+      },
+      {
+        "member": "open_world_round2/experiments/dev.py",
+        "sha256": "c542d1fbe1d5bfad5c8f3ab60692241a961d2b2396fcfade5978bac750d4991f",
+        "top_level_definitions": [
+          "job"
+        ],
+        "lines": 34
+      },
+      {
+        "member": "open_world_round2/experiments/figures.py",
+        "sha256": "4d33eae4b0c0b576257760e66319aea1b59b0077574bf0d6bf016261738cf868",
+        "top_level_definitions": [
+          "save"
+        ],
+        "lines": 90
+      },
+      {
+        "member": "open_world_round2/experiments/figures2.py",
+        "sha256": "4e4bc36bc8a82106534ea71375a4096c989644c81a0655968b7d3d76477e4ad9",
+        "top_level_definitions": [],
+        "lines": 51
+      },
+      {
+        "member": "open_world_round2/experiments/pilot.py",
+        "sha256": "e6a173679b1dd56252231987d2687b0721a9e1eb108fe3439d76ac2377c31969",
+        "top_level_definitions": [],
+        "lines": 20
+      },
+      {
+        "member": "open_world_round2/experiments/posthoc.py",
+        "sha256": "cda5c5f8c8f70b31d55b5bb076902d57900c3b09f1ae003d7a192414a3cbf32d",
+        "top_level_definitions": [
+          "duty_peak"
+        ],
+        "lines": 70
+      },
+      {
+        "member": "open_world_round2/experiments/posthoc2.py",
+        "sha256": "6f6375abeb5df93bfd793a1410683d2f4fa8b99406899083d1790cde9ad56790",
+        "top_level_definitions": [],
+        "lines": 31
+      },
+      {
+        "member": "open_world_round2/experiments/run.py",
+        "sha256": "6256a09622cee85885ddaefc1dd42cda9a3cdf23c4c4e925dce2066db54437b1",
+        "top_level_definitions": [
+          "pack",
+          "truth_excluded",
+          "job",
+          "parse"
+        ],
+        "lines": 152
+      },
+      {
+        "member": "open_world_round2/experiments/show.py",
+        "sha256": "cb7c60195ef0e1ab529b230ca2704de43a323ad22462091e20547c65fbc383d8",
+        "top_level_definitions": [],
+        "lines": 10
+      },
+      {
+        "member": "open_world_round2/experiments/stop_study.py",
+        "sha256": "7724a7d16a5a8da60b58dc5a7bb5fcaa6c2390981924c9ec5024aa3bd60fab42",
+        "top_level_definitions": [
+          "job"
+        ],
+        "lines": 52
+      },
+      {
+        "member": "open_world_round2/experiments/summarise.py",
+        "sha256": "d95a15e6efac2c2796f69fec5defade17e6773d7716b3d7dfc7a03ff57b884bb",
+        "top_level_definitions": [
+          "boot",
+          "paired",
+          "table",
+          "curve",
+          "risk"
+        ],
+        "lines": 151
+      },
+      {
+        "member": "open_world_round2/experiments/summarise2.py",
+        "sha256": "f9a8c77e9a5e271694034b349c484deb6bb376e95dce78b2c6b0791f677fd0df",
+        "top_level_definitions": [
+          "load",
+          "boot",
+          "paired",
+          "table",
+          "crit"
+        ],
+        "lines": 98
+      },
+      {
+        "member": "open_world_round2/experiments/thresholds.py",
+        "sha256": "e7238e559fd30aa52f830d451a32e8ff2e0c6b4455832cd09e19eea7e4470d25",
+        "top_level_definitions": [],
+        "lines": 12
+      },
+      {
+        "member": "open_world_round2/src/openw/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "top_level_definitions": [],
+        "lines": 0
+      },
+      {
+        "member": "open_world_round2/src/openw/baselines.py",
+        "sha256": "4a0779be7763748abda83c27915283bed020b8ec5e0052a144b4c5795886a65f",
+        "top_level_definitions": [
+          "misfit",
+          "healthy_marginal",
+          "gain",
+          "verdict_of",
+          "refit",
+          "residual_bank",
+          "sparse_identification",
+          "change_detector",
+          "LookAhead",
+          "safe_all",
+          "Folded"
+        ],
+        "lines": 210
+      },
+      {
+        "member": "open_world_round2/src/openw/evidence.py",
+        "sha256": "017d47e1ac0ee80e07ff37d99b7c7e6ef8e104f28fb7d41e64212f1d34998ea5",
+        "top_level_definitions": [
+          "lse",
+          "Data",
+          "Marginal",
+          "marginalise",
+          "evidence",
+          "Belief",
+          "Outside",
+          "safe",
+          "usable",
+          "advance",
+          "Engine"
+        ],
+        "lines": 346
+      },
+      {
+        "member": "open_world_round2/src/openw/faults.py",
+        "sha256": "5292a6347edfdfd884cb5e2580430c98d21a05ccfb96177fb9bd5ecc33337c12",
+        "top_level_definitions": [
+          "Family",
+          "s",
+          "on",
+          "intermittent",
+          "F",
+          "episode"
+        ],
+        "lines": 112
+      },
+      {
+        "member": "open_world_round2/src/openw/laws.py",
+        "sha256": "7bb4b68f4f81fe360bbde102dcac22cdded7292d653afcdc879646797b03fdfd",
+        "top_level_definitions": [
+          "Label",
+          "build"
+        ],
+        "lines": 124
+      },
+      {
+        "member": "open_world_round2/src/openw/physics.py",
+        "sha256": "1c7bac2a2ccec5a07b3d904a18dbb0de439a3e11c885cc0778a6424f537cb23f",
+        "top_level_definitions": [
+          "_forward",
+          "_sens",
+          "Setup",
+          "covariance",
+          "_without_tool",
+          "variants"
+        ],
+        "lines": 256
+      },
+      {
+        "member": "open_world_round2/src/openw/policy.py",
+        "sha256": "2979244b2326ea2641866360b16c856641d95f366982929139e63322dc918913",
+        "top_level_definitions": [
+          "menu",
+          "contradicts",
+          "claims",
+          "against_level",
+          "place",
+          "where_key",
+          "where",
+          "State",
+          "divergence",
+          "Falsify",
+          "Information",
+          "Fixed",
+          "record",
+          "begin",
+          "investigate"
+        ],
+        "lines": 310
+      },
+      {
+        "member": "open_world_round2/src/openw/safety.py",
+        "sha256": "84c0f1f43530c678a8ec8c3a07516e7d647c098cf918eec1137ba090257275a4",
+        "top_level_definitions": [
+          "Envelope",
+          "speed_factor",
+          "certified",
+          "StopRule",
+          "Stop",
+          "winding_estimate",
+          "must_stop"
+        ],
+        "lines": 134
+      },
+      {
+        "member": "open_world_round2/src/openw/scoring.py",
+        "sha256": "07d8820a58f0088e77668be8357975a6e3aa12ab12c6e0e4ad4b3c46d4dba6af",
+        "top_level_definitions": [
+          "score"
+        ],
+        "lines": 46
+      },
+      {
+        "member": "open_world_round2/src/openw/world_b.py",
+        "sha256": "ea73f0d6b9fedfd39e68e779e1ec797c936293954bf9ad41d228306ccf996e59",
+        "top_level_definitions": [
+          "_rates",
+          "_run",
+          "MachineB"
+        ],
+        "lines": 129
+      },
+      {
+        "member": "open_world_round2/src/openw/worlds.py",
+        "sha256": "7e4a23aa6766e3eee20fefb78dd6ba9bf867f7e55dbf0b751121df02b0ea667b",
+        "top_level_definitions": [
+          "_run",
+          "Machine"
+        ],
+        "lines": 151
+      },
+      {
+        "member": "open_world_round2/src/openw/worlds_study.py",
+        "sha256": "d05c52041b379bc44c8c316a0ec48c57887c2dda366e3671d80d13fd72a70213",
+        "top_level_definitions": [
+          "commissioned"
+        ],
+        "lines": 20
+      },
+      {
+        "member": "open_world_round2/src/seek/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "top_level_definitions": [],
+        "lines": 0
+      },
+      {
+        "member": "open_world_round2/src/seek/infer.py",
+        "sha256": "22d90fa87ee73f8c6741da5b06bbf73c5d52a3c4638855ae8a904419141f8572",
+        "top_level_definitions": [
+          "cause_set",
+          "Anchor",
+          "Data",
+          "solve",
+          "Belief",
+          "advance",
+          "compare",
+          "commission",
+          "run"
+        ],
+        "lines": 219
+      },
+      {
+        "member": "open_world_round2/src/seek/menu.py",
+        "sha256": "d16086e013fdc9dcdafb0e02df42a50eda4b3a36760a8ea066a33f23477ed007",
+        "top_level_definitions": [
+          "Experiment",
+          "hold",
+          "dither",
+          "menu"
+        ],
+        "lines": 75
+      },
+      {
+        "member": "open_world_round2/src/seek/model.py",
+        "sha256": "c9134cc5ee73c4d4e7cde658d0ccfc1187b2b1aef9b86ae9a2945c890424dd29",
+        "top_level_definitions": [
+          "_forward",
+          "Setup",
+          "noise_covariance"
+        ],
+        "lines": 201
+      },
+      {
+        "member": "open_world_round2/src/seek/plant.py",
+        "sha256": "31854e69de66476cb92523888c623807c32e69dba81110c6185d7164abedf3b5",
+        "top_level_definitions": [
+          "_run",
+          "Machine",
+          "coloured",
+          "draw_machine"
+        ],
+        "lines": 155
+      },
+      {
+        "member": "open_world_round2/src/seek/policies.py",
+        "sha256": "b800359dc16189ee18915e1d6f2f802fdbf963e0dcefee420f190b73d9f864e5",
+        "top_level_definitions": [
+          "cost_of",
+          "State",
+          "survivors",
+          "Witness",
+          "Passive",
+          "Fixed",
+          "Heuristic",
+          "Cheapest",
+          "DOptimal",
+          "Greedy",
+          "policies",
+          "verdict",
+          "entropy",
+          "passive_phase",
+          "investigate"
+        ],
+        "lines": 299
+      },
+      {
+        "member": "open_world_round2/src/seek/safety.py",
+        "sha256": "8b123186e3435aa241c5944cc13bce8c8fa71e853be67be62ef0f704bc789580",
+        "top_level_definitions": [
+          "Envelope",
+          "screen",
+          "duty_warning",
+          "Proposal"
+        ],
+        "lines": 79
+      },
+      {
+        "member": "open_world_round2/src/seek/study.py",
+        "sha256": "cebf3af4f69c81a1478e72f3b51b296a76abb19036e4a84dfd345f1284c02712",
+        "top_level_definitions": [
+          "commissioned",
+          "episode",
+          "fork"
+        ],
+        "lines": 76
+      },
+      {
+        "member": "open_world_round2/src/seek/witness.py",
+        "sha256": "36b3532294e33011cd6db69e3bf94a89a872b3ef96d97cf50c4c1b161a49ccb2",
+        "top_level_definitions": [
+          "Pair",
+          "make_pair",
+          "Plan",
+          "cover",
+          "plan"
+        ],
+        "lines": 99
+      },
+      {
+        "member": "open_world_round2/tests/test_all.py",
+        "sha256": "3def3b0e4fe79272df32b76e245ece95a6c2df0fd1f98314f64829c5bb6b1931",
+        "top_level_definitions": [
+          "case",
+          "test_world_a_without_hooks_is_the_old_plant",
+          "test_energy_balance",
+          "test_marginal_evidence_equals_direct_gaussian",
+          "test_hypothesis_count_and_ids",
+          "test_no_claim_while_a_rival_is_alive",
+          "test_certificate_refuses_everything_that_turns_the_shaft_in_a_tight_envelope",
+          "test_held_out_families_are_not_in_development",
+          "test_folded_memory_size",
+          "passive",
+          "test_stop_rule_lets_a_normal_motor_run_and_stops_an_overloaded_one",
+          "test_no_experiment_and_no_clearance_after_a_stop",
+          "test_every_component_law_moves_the_prediction"
+        ],
+        "lines": 149
+      },
+      {
+        "member": "open_world_round2/verify/geometry.py",
+        "sha256": "152bad80dbb18d30886055b9a23768b969f35b4037f937fa34a3271bc6b39e1c",
+        "top_level_definitions": [
+          "full_menu",
+          "separation"
+        ],
+        "lines": 127
+      },
+      {
+        "member": "open_world_round2/verify/theorems.py",
+        "sha256": "8b3fc1d536609a212ae1918b4ed81fb0c083aae58c722ed42ffb0f80b62a4c60",
+        "top_level_definitions": [
+          "check",
+          "leak",
+          "info"
+        ],
+        "lines": 144
+      }
+    ]
+  },
+  {
+    "file": "Open_World_Causal_Intelligence_Code.zip",
+    "sha256": "a417b4be7432217d9480a6f1e4d0c404d97967d30d244052c79e3490a97bd00f",
+    "archive_crc_pass": true,
+    "members": 82,
+    "modules": [
+      {
+        "member": "open_world_causal_intelligence/experiments/bound_discrepancy.py",
+        "sha256": "427f4fd8f7c7f745846fddfaea865594d4429f2dbd15f3b749f96b172dfe2212",
+        "top_level_definitions": [
+          "as_machine",
+          "case"
+        ],
+        "lines": 103
+      },
+      {
+        "member": "open_world_causal_intelligence/experiments/compare.py",
+        "sha256": "c8ac95a0ff98a5236312dac89ffbec7eeea951c4874684a6d85838d6ea1ff95a",
+        "top_level_definitions": [],
+        "lines": 10
+      },
+      {
+        "member": "open_world_causal_intelligence/experiments/dev.py",
+        "sha256": "c542d1fbe1d5bfad5c8f3ab60692241a961d2b2396fcfade5978bac750d4991f",
+        "top_level_definitions": [
+          "job"
+        ],
+        "lines": 34
+      },
+      {
+        "member": "open_world_causal_intelligence/experiments/figures.py",
+        "sha256": "4d33eae4b0c0b576257760e66319aea1b59b0077574bf0d6bf016261738cf868",
+        "top_level_definitions": [
+          "save"
+        ],
+        "lines": 90
+      },
+      {
+        "member": "open_world_causal_intelligence/experiments/pilot.py",
+        "sha256": "e6a173679b1dd56252231987d2687b0721a9e1eb108fe3439d76ac2377c31969",
+        "top_level_definitions": [],
+        "lines": 20
+      },
+      {
+        "member": "open_world_causal_intelligence/experiments/posthoc.py",
+        "sha256": "cda5c5f8c8f70b31d55b5bb076902d57900c3b09f1ae003d7a192414a3cbf32d",
+        "top_level_definitions": [
+          "duty_peak"
+        ],
+        "lines": 70
+      },
+      {
+        "member": "open_world_causal_intelligence/experiments/run.py",
+        "sha256": "b7c48d506254f1061bbdfc8d3f15759ac2c20970ddaf44b2cdc551e4166458c6",
+        "top_level_definitions": [
+          "pack",
+          "truth_excluded",
+          "job",
+          "parse"
+        ],
+        "lines": 151
+      },
+      {
+        "member": "open_world_causal_intelligence/experiments/show.py",
+        "sha256": "cb7c60195ef0e1ab529b230ca2704de43a323ad22462091e20547c65fbc383d8",
+        "top_level_definitions": [],
+        "lines": 10
+      },
+      {
+        "member": "open_world_causal_intelligence/experiments/summarise.py",
+        "sha256": "d95a15e6efac2c2796f69fec5defade17e6773d7716b3d7dfc7a03ff57b884bb",
+        "top_level_definitions": [
+          "boot",
+          "paired",
+          "table",
+          "curve",
+          "risk"
+        ],
+        "lines": 151
+      },
+      {
+        "member": "open_world_causal_intelligence/experiments/thresholds.py",
+        "sha256": "e7238e559fd30aa52f830d451a32e8ff2e0c6b4455832cd09e19eea7e4470d25",
+        "top_level_definitions": [],
+        "lines": 12
+      },
+      {
+        "member": "open_world_causal_intelligence/src/openw/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "top_level_definitions": [],
+        "lines": 0
+      },
+      {
+        "member": "open_world_causal_intelligence/src/openw/baselines.py",
+        "sha256": "4a0779be7763748abda83c27915283bed020b8ec5e0052a144b4c5795886a65f",
+        "top_level_definitions": [
+          "misfit",
+          "healthy_marginal",
+          "gain",
+          "verdict_of",
+          "refit",
+          "residual_bank",
+          "sparse_identification",
+          "change_detector",
+          "LookAhead",
+          "safe_all",
+          "Folded"
+        ],
+        "lines": 210
+      },
+      {
+        "member": "open_world_causal_intelligence/src/openw/evidence.py",
+        "sha256": "da8d1f7ef4b4ad173630a8d6fd84e489213f8fcb041f3eae5e787f3e8b040652",
+        "top_level_definitions": [
+          "lse",
+          "Data",
+          "Marginal",
+          "marginalise",
+          "evidence",
+          "Belief",
+          "Outside",
+          "safe",
+          "usable",
+          "advance",
+          "Engine"
+        ],
+        "lines": 335
+      },
+      {
+        "member": "open_world_causal_intelligence/src/openw/faults.py",
+        "sha256": "0fc4f26fe79a40116984a3c25d5577f270223b5c4bceff3571766468b1a6b158",
+        "top_level_definitions": [
+          "Family",
+          "s",
+          "on",
+          "intermittent",
+          "F",
+          "episode"
+        ],
+        "lines": 93
+      },
+      {
+        "member": "open_world_causal_intelligence/src/openw/laws.py",
+        "sha256": "4baaf3c18380825f7b8442e709da1f62786dfebd710fc62b5f08aaaaff717558",
+        "top_level_definitions": [
+          "Label",
+          "build"
+        ],
+        "lines": 112
+      },
+      {
+        "member": "open_world_causal_intelligence/src/openw/physics.py",
+        "sha256": "2afc02060c787d4c51303f56bca044654f1e1dc8cb641d600fe33d9877800f2c",
+        "top_level_definitions": [
+          "_forward",
+          "_sens",
+          "Setup",
+          "covariance",
+          "_without_tool",
+          "variants"
+        ],
+        "lines": 246
+      },
+      {
+        "member": "open_world_causal_intelligence/src/openw/policy.py",
+        "sha256": "ce665e5f2f594235270b44eee804765696f06904c5f7cb896f7b827a73e0f717",
+        "top_level_definitions": [
+          "menu",
+          "contradicts",
+          "claims",
+          "against_level",
+          "place",
+          "where_key",
+          "where",
+          "State",
+          "divergence",
+          "Falsify",
+          "Information",
+          "Fixed",
+          "record",
+          "begin",
+          "investigate"
+        ],
+        "lines": 304
+      },
+      {
+        "member": "open_world_causal_intelligence/src/openw/safety.py",
+        "sha256": "583dac9e8b5f065bd2536e71329dfade0f53ef2dd92a56ce9de09ccae822c1f8",
+        "top_level_definitions": [
+          "Envelope",
+          "speed_factor",
+          "certified"
+        ],
+        "lines": 84
+      },
+      {
+        "member": "open_world_causal_intelligence/src/openw/scoring.py",
+        "sha256": "07d8820a58f0088e77668be8357975a6e3aa12ab12c6e0e4ad4b3c46d4dba6af",
+        "top_level_definitions": [
+          "score"
+        ],
+        "lines": 46
+      },
+      {
+        "member": "open_world_causal_intelligence/src/openw/world_b.py",
+        "sha256": "e416cf251dea85016caf21df08f46b690256eb81c06e57fc029bbda8f95c1be2",
+        "top_level_definitions": [
+          "_rates",
+          "_run",
+          "MachineB"
+        ],
+        "lines": 125
+      },
+      {
+        "member": "open_world_causal_intelligence/src/openw/worlds.py",
+        "sha256": "44f010ba7888cff622f29cfb2bd9b79abdbcc92f5731e0915b0eccdfa653ab39",
+        "top_level_definitions": [
+          "_run",
+          "Machine"
+        ],
+        "lines": 132
+      },
+      {
+        "member": "open_world_causal_intelligence/src/openw/worlds_study.py",
+        "sha256": "d05c52041b379bc44c8c316a0ec48c57887c2dda366e3671d80d13fd72a70213",
+        "top_level_definitions": [
+          "commissioned"
+        ],
+        "lines": 20
+      },
+      {
+        "member": "open_world_causal_intelligence/src/seek/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "top_level_definitions": [],
+        "lines": 0
+      },
+      {
+        "member": "open_world_causal_intelligence/src/seek/infer.py",
+        "sha256": "22d90fa87ee73f8c6741da5b06bbf73c5d52a3c4638855ae8a904419141f8572",
+        "top_level_definitions": [
+          "cause_set",
+          "Anchor",
+          "Data",
+          "solve",
+          "Belief",
+          "advance",
+          "compare",
+          "commission",
+          "run"
+        ],
+        "lines": 219
+      },
+      {
+        "member": "open_world_causal_intelligence/src/seek/menu.py",
+        "sha256": "d16086e013fdc9dcdafb0e02df42a50eda4b3a36760a8ea066a33f23477ed007",
+        "top_level_definitions": [
+          "Experiment",
+          "hold",
+          "dither",
+          "menu"
+        ],
+        "lines": 75
+      },
+      {
+        "member": "open_world_causal_intelligence/src/seek/model.py",
+        "sha256": "c9134cc5ee73c4d4e7cde658d0ccfc1187b2b1aef9b86ae9a2945c890424dd29",
+        "top_level_definitions": [
+          "_forward",
+          "Setup",
+          "noise_covariance"
+        ],
+        "lines": 201
+      },
+      {
+        "member": "open_world_causal_intelligence/src/seek/plant.py",
+        "sha256": "31854e69de66476cb92523888c623807c32e69dba81110c6185d7164abedf3b5",
+        "top_level_definitions": [
+          "_run",
+          "Machine",
+          "coloured",
+          "draw_machine"
+        ],
+        "lines": 155
+      },
+      {
+        "member": "open_world_causal_intelligence/src/seek/policies.py",
+        "sha256": "b800359dc16189ee18915e1d6f2f802fdbf963e0dcefee420f190b73d9f864e5",
+        "top_level_definitions": [
+          "cost_of",
+          "State",
+          "survivors",
+          "Witness",
+          "Passive",
+          "Fixed",
+          "Heuristic",
+          "Cheapest",
+          "DOptimal",
+          "Greedy",
+          "policies",
+          "verdict",
+          "entropy",
+          "passive_phase",
+          "investigate"
+        ],
+        "lines": 299
+      },
+      {
+        "member": "open_world_causal_intelligence/src/seek/safety.py",
+        "sha256": "8b123186e3435aa241c5944cc13bce8c8fa71e853be67be62ef0f704bc789580",
+        "top_level_definitions": [
+          "Envelope",
+          "screen",
+          "duty_warning",
+          "Proposal"
+        ],
+        "lines": 79
+      },
+      {
+        "member": "open_world_causal_intelligence/src/seek/study.py",
+        "sha256": "cebf3af4f69c81a1478e72f3b51b296a76abb19036e4a84dfd345f1284c02712",
+        "top_level_definitions": [
+          "commissioned",
+          "episode",
+          "fork"
+        ],
+        "lines": 76
+      },
+      {
+        "member": "open_world_causal_intelligence/src/seek/witness.py",
+        "sha256": "36b3532294e33011cd6db69e3bf94a89a872b3ef96d97cf50c4c1b161a49ccb2",
+        "top_level_definitions": [
+          "Pair",
+          "make_pair",
+          "Plan",
+          "cover",
+          "plan"
+        ],
+        "lines": 99
+      },
+      {
+        "member": "open_world_causal_intelligence/tests/test_all.py",
+        "sha256": "5196352bb070fcf196126b2016cba8c5a816fc6980fc8050174d315db69dfebf",
+        "top_level_definitions": [
+          "case",
+          "test_world_a_without_hooks_is_the_old_plant",
+          "test_energy_balance",
+          "test_marginal_evidence_equals_direct_gaussian",
+          "test_hypothesis_count_and_ids",
+          "test_no_claim_while_a_rival_is_alive",
+          "test_certificate_refuses_everything_that_turns_the_shaft_in_a_tight_envelope",
+          "test_held_out_families_are_not_in_development",
+          "test_folded_memory_size"
+        ],
+        "lines": 114
+      },
+      {
+        "member": "open_world_causal_intelligence/verify/geometry.py",
+        "sha256": "152bad80dbb18d30886055b9a23768b969f35b4037f937fa34a3271bc6b39e1c",
+        "top_level_definitions": [
+          "full_menu",
+          "separation"
+        ],
+        "lines": 127
+      },
+      {
+        "member": "open_world_causal_intelligence/verify/theorems.py",
+        "sha256": "8b3fc1d536609a212ae1918b4ed81fb0c083aae58c722ed42ffb0f80b62a4c60",
+        "top_level_definitions": [
+          "check",
+          "leak",
+          "info"
+        ],
+        "lines": 144
+      }
+    ]
+  },
+  {
+    "file": "NeuroCore_Continual_Learning_Code.zip",
+    "sha256": "7a8a2bbd7f8e807aca98648f200bbbc616fded8d157bf34c4d684cefc54f73ae",
+    "archive_crc_pass": true,
+    "members": 51,
+    "modules": [
+      {
+        "member": "NeuroCore_Continual_Learning_Code/experiments/analysis.py",
+        "sha256": "6b98d80be38c553a8460200c2610d6054f651ffa06959bcf5dd2397323036bc6",
+        "top_level_definitions": [
+          "resources",
+          "precision",
+          "status_check",
+          "limits",
+          "main"
+        ],
+        "lines": 118
+      },
+      {
+        "member": "NeuroCore_Continual_Learning_Code/experiments/collect.py",
+        "sha256": "0403c8409625796cbbd3134967460e37c9fbff00c00d7ce132690b50faa2ab1b",
+        "top_level_definitions": [
+          "change",
+          "targets",
+          "main"
+        ],
+        "lines": 92
+      },
+      {
+        "member": "NeuroCore_Continual_Learning_Code/experiments/common.py",
+        "sha256": "ea851c98785878e6faceb5d5db49df1b7609c68fd10a318420c15536e0c46be4",
+        "top_level_definitions": [
+          "fleet",
+          "fault_array",
+          "tour"
+        ],
+        "lines": 52
+      },
+      {
+        "member": "NeuroCore_Continual_Learning_Code/experiments/episodes.py",
+        "sha256": "5d3d8e632f3855a500a7432453a2bcd557e4c1fde9d0f15204f9aaa29bdca111",
+        "top_level_definitions": [
+          "verdict_of",
+          "run_seed",
+          "summarise",
+          "main"
+        ],
+        "lines": 116
+      },
+      {
+        "member": "NeuroCore_Continual_Learning_Code/experiments/lifetime.py",
+        "sha256": "08c5405006f2d71ad27d4229d1a20012138e9162b9cc61acc7600ef0f71dc993",
+        "top_level_definitions": [
+          "cold_only",
+          "cases",
+          "true_displacement",
+          "reference_at",
+          "run_seed",
+          "digest",
+          "redigest",
+          "main"
+        ],
+        "lines": 357
+      },
+      {
+        "member": "NeuroCore_Continual_Learning_Code/experiments/make_figures.py",
+        "sha256": "8a4cf1a557012534dcd648220ce4a39d0790ab463b3cf81874c9bbcef626a0dc",
+        "top_level_definitions": [
+          "save"
+        ],
+        "lines": 121
+      },
+      {
+        "member": "NeuroCore_Continual_Learning_Code/experiments/manifest.py",
+        "sha256": "de2f92f0eb9cf8619d3cd21fdcaa4351b191cfcebb968ea030bef883f793aafe",
+        "top_level_definitions": [
+          "destination"
+        ],
+        "lines": 25
+      },
+      {
+        "member": "NeuroCore_Continual_Learning_Code/experiments/reproduce.py",
+        "sha256": "6dddad9b61b43f2120aa8241661671678e3640ad7277e91cd45ce0f3f9f90db3",
+        "top_level_definitions": [
+          "walk",
+          "main"
+        ],
+        "lines": 44
+      },
+      {
+        "member": "NeuroCore_Continual_Learning_Code/experiments/theory.py",
+        "sha256": "032aea00edac0b8f01f9b6cea852e58a6556af7183a198642e90ca2a7bcd7940",
+        "top_level_definitions": [
+          "scalar_and_noise",
+          "matrix_operator",
+          "safe_directions",
+          "conservation",
+          "timescales",
+          "certificates",
+          "predictions",
+          "nonlinearity",
+          "retention_and_recovery",
+          "main"
+        ],
+        "lines": 224
+      },
+      {
+        "member": "NeuroCore_Continual_Learning_Code/src/closure/__init__.py",
+        "sha256": "0b17ed1d86931f36c98bfc28210f5dba5e00cc69888a3ff3550dfcaba65a4b06",
+        "top_level_definitions": [],
+        "lines": 1
+      },
+      {
+        "member": "NeuroCore_Continual_Learning_Code/src/closure/baselines.py",
+        "sha256": "47e6814d98daf85a65a85d10d8ae8ae69954941d77cd5e5c6eba5780c325ab0c",
+        "top_level_definitions": [
+          "_track",
+          "follow"
+        ],
+        "lines": 102
+      },
+      {
+        "member": "NeuroCore_Continual_Learning_Code/src/closure/frozen/__init__.py",
+        "sha256": "da3d2072ce3947ab058266ae74751e4989195678819a984b5012910344df251b",
+        "top_level_definitions": [],
+        "lines": 1
+      },
+      {
+        "member": "NeuroCore_Continual_Learning_Code/src/closure/frozen/anchored.py",
+        "sha256": "edd17e9e632e412f85fd4e0b2139aa73169a09ad55f3b0d796bf0160ea4be75a",
+        "top_level_definitions": [
+          "FaultSpace",
+          "box_distance",
+          "subset_distance",
+          "Diagnosis",
+          "diagnose",
+          "AnchoredFilter"
+        ],
+        "lines": 179
+      },
+      {
+        "member": "NeuroCore_Continual_Learning_Code/src/closure/frozen/motor_monitor.py",
+        "sha256": "ab0e845bdd01f03ab37eadbd54a9becae6dee1b79b25e9915e8bd5a8e8a25d0b",
+        "top_level_definitions": [
+          "Settings",
+          "run_filter",
+          "huber",
+          "direct_start",
+          "commission",
+          "MotorMonitor"
+        ],
+        "lines": 290
+      },
+      {
+        "member": "NeuroCore_Continual_Learning_Code/src/closure/frozen/motor_plant.py",
+        "sha256": "09d89901647e3045373013f2afbe88a0e22223d2aa34e5e61c82a1efbd63d3d3",
+        "top_level_definitions": [
+          "Records",
+          "draw_machines",
+          "schedule",
+          "simulate"
+        ],
+        "lines": 218
+      },
+      {
+        "member": "NeuroCore_Continual_Learning_Code/src/closure/learner.py",
+        "sha256": "a6bc861b67a64bdc8719d186d2d92dbea52917e2db8e0dc763e7d26ec4ed8094",
+        "top_level_definitions": [
+          "Settings",
+          "features",
+          "_scalar",
+          "_filter",
+          "box_distance",
+          "Result",
+          "initial",
+          "run",
+          "learn_commissioning",
+          "statistic",
+          "ClosureSettings",
+          "ClosureMonitor",
+          "learning_status",
+          "supervise"
+        ],
+        "lines": 445
+      },
+      {
+        "member": "NeuroCore_Continual_Learning_Code/src/closure/plant.py",
+        "sha256": "90105caf7a8910586adfd9e740d52355418e022afe05cd75871803e9bb288524",
+        "top_level_definitions": [
+          "Records",
+          "draw_machines",
+          "_run",
+          "_ar1",
+          "simulate",
+          "commission_run"
+        ],
+        "lines": 172
+      },
+      {
+        "member": "NeuroCore_Continual_Learning_Code/src/closure/theory.py",
+        "sha256": "e43b9002f06536b328163091111cf3b2ef689bce99f53b3e8eaa8be4bd1d7d8e",
+        "top_level_definitions": [
+          "absorption_operator",
+          "spectral_share",
+          "safe_functionals",
+          "overlap_angles",
+          "confusion_floor",
+          "monotone_certificate",
+          "session_gains"
+        ],
+        "lines": 71
+      },
+      {
+        "member": "NeuroCore_Continual_Learning_Code/tests/test_closure.py",
+        "sha256": "84135c01665986b7165fef80d1e2cc28588cfb6180faeab283719a4d3120ff60",
+        "top_level_definitions": [
+          "world",
+          "test_reduces_to_frozen_monitor_without_a_map",
+          "test_learning_never_uses_truth",
+          "test_learner_is_causal",
+          "test_healthy_context_is_learned_and_fault_is_not",
+          "test_verified_maintenance_opens_only_the_named_part",
+          "test_unreported_recovery_is_latched",
+          "test_learning_status_levels",
+          "test_covariance_stays_valid_in_single_precision",
+          "test_gated_baseline_does_not_learn_during_alarm",
+          "test_absorption_reduces_to_the_scalar_law",
+          "test_monotone_certificate_is_a_tight_bound",
+          "test_no_learner_beats_the_confusion_floor_when_signatures_match",
+          "test_safe_functionals_exclude_the_level_of_a_persistent_fault",
+          "test_context_knowledge_never_gets_less_certain",
+          "test_baselines_accept_a_maintenance_report"
+        ],
+        "lines": 165
+      }
+    ]
+  },
+  {
+    "file": "Zone_Learning_Code(1).zip",
+    "sha256": "0ac264b01673927dfb3757a3fbbc289d665f7bbcc02ab4f7190a58da7994c416",
+    "archive_crc_pass": true,
+    "members": 45,
+    "modules": [
+      {
+        "member": "Zone_Learning_Code/experiments/bench.py",
+        "sha256": "391fa0d1a7fde6a2455f2783dbf4f89e4cf11e3e4821f95c1b78cc22cba889e7",
+        "top_level_definitions": [
+          "Adapter",
+          "make",
+          "reference_at",
+          "install",
+          "config_file"
+        ],
+        "lines": 82
+      },
+      {
+        "member": "Zone_Learning_Code/experiments/calibrate.py",
+        "sha256": "d1825ab5e13969ab4a34f678d8f4c1cf30b77dba5d822c9891b13620975c54bb",
+        "top_level_definitions": [
+          "lives",
+          "score",
+          "window_score",
+          "job",
+          "main"
+        ],
+        "lines": 94
+      },
+      {
+        "member": "Zone_Learning_Code/experiments/compensated.py",
+        "sha256": "bc347795181a1054b44f1fe6acbe7dbf4faf1e1a00505e9f93eb11b8730b56a7",
+        "top_level_definitions": [
+          "rivals",
+          "run"
+        ],
+        "lines": 72
+      },
+      {
+        "member": "Zone_Learning_Code/experiments/falsify.py",
+        "sha256": "aab42041f3427405a7c75081bc515c3607a0157f082202aacf880c91549b5915",
+        "top_level_definitions": [
+          "life",
+          "plan",
+          "audit",
+          "bounds",
+          "slope",
+          "drift",
+          "returns",
+          "hidden",
+          "situations",
+          "average",
+          "one"
+        ],
+        "lines": 217
+      },
+      {
+        "member": "Zone_Learning_Code/experiments/figures.py",
+        "sha256": "eb4e5c3680c02ce54077ee66344dd91a3f25c25e2bf4562c73012877393057e1",
+        "top_level_definitions": [
+          "save",
+          "trace",
+          "missed",
+          "limits"
+        ],
+        "lines": 104
+      },
+      {
+        "member": "Zone_Learning_Code/experiments/footprint.py",
+        "sha256": "1deb089d9615b015789bc5a176abf78b32743dd9be6a917bfc7f74a15c93727a",
+        "top_level_definitions": [
+          "counted_tighten"
+        ],
+        "lines": 74
+      },
+      {
+        "member": "Zone_Learning_Code/experiments/run.py",
+        "sha256": "47a30ad0643e21b132f7858a6e3c05a5dc9ee094b50ddbdd086194206d39a110",
+        "top_level_definitions": [
+          "variants",
+          "setup",
+          "main",
+          "show"
+        ],
+        "lines": 70
+      },
+      {
+        "member": "Zone_Learning_Code/experiments/tune_classic.py",
+        "sha256": "1f826cc6adb199515639d12699ac329fbe1ac0c05c69acc8ceb3d375150ccfc6",
+        "top_level_definitions": [
+          "options",
+          "job"
+        ],
+        "lines": 64
+      },
+      {
+        "member": "Zone_Learning_Code/src/zone/__init__.py",
+        "sha256": "fcff5f9fb4e14810647cceebfa4fd94c96c4413f81ac01916adcbf91d3605298",
+        "top_level_definitions": [],
+        "lines": 1
+      },
+      {
+        "member": "Zone_Learning_Code/src/zone/charts.py",
+        "sha256": "41f55b0d8e39698a08e74f513ed1569346c329de2e8dad2306c6e312817eb983",
+        "top_level_definitions": [
+          "commission_chart",
+          "run_chart"
+        ],
+        "lines": 44
+      },
+      {
+        "member": "Zone_Learning_Code/src/zone/classic.py",
+        "sha256": "8dec42aa47acbc15562ee4c407670b0fdd4f33a05c2372d7098d5c956e40edd0",
+        "top_level_definitions": [
+          "ClassicMonitor"
+        ],
+        "lines": 30
+      },
+      {
+        "member": "Zone_Learning_Code/src/zone/engine.py",
+        "sha256": "14f324f67adeb87786718b03109ce7af01e13a48da46b0bc964af5d0bb09671c",
+        "top_level_definitions": [
+          "tighten",
+          "fresh_zone",
+          "elapse",
+          "forget_fault",
+          "close",
+          "observe",
+          "open_anchor",
+          "run_channel",
+          "_snapshot"
+        ],
+        "lines": 255
+      },
+      {
+        "member": "Zone_Learning_Code/src/zone/front.py",
+        "sha256": "83c79a6489345c6b953d20f4fb2b9f79a5ca61a3841c6face33f136034a1ce36",
+        "top_level_definitions": [
+          "_put",
+          "_observe",
+          "observe"
+        ],
+        "lines": 157
+      },
+      {
+        "member": "Zone_Learning_Code/src/zone/monitor.py",
+        "sha256": "6cb988fa12f01b238e55d664e17761edf9f9f5928988d5dcb082c34a5847be43",
+        "top_level_definitions": [
+          "Channel",
+          "ZoneSettings",
+          "conductance_interval",
+          "ZoneMonitor",
+          "_pad",
+          "reference_at",
+          "settings_from",
+          "settings_dict"
+        ],
+        "lines": 321
+      },
+      {
+        "member": "Zone_Learning_Code/tests/conftest.py",
+        "sha256": "6c86dc5160d873f56abf9478731c4732dc3a728802ffedaa4558712e66780e82",
+        "top_level_definitions": [],
+        "lines": 4
+      },
+      {
+        "member": "Zone_Learning_Code/tests/test_engine.py",
+        "sha256": "318ca5ac6f6c2fafe8621b1f82b2cfdb9a17f536a8024789154064eba2a38825",
+        "top_level_definitions": [
+          "history_program",
+          "test_zone_is_the_exact_feasible_set",
+          "random_run",
+          "test_truth_is_never_excluded_and_knowledge_never_decays",
+          "test_matrix_stays_closed",
+          "test_bracket_bound",
+          "test_retained_leak_keeps_closure_and_forget_keeps_healthy_knowledge",
+          "test_values_fit_int16",
+          "test_bounded_influence_of_a_uniformly_wrong_bound",
+          "test_detection_bound",
+          "test_one_accepted_outlier_is_permanent"
+        ],
+        "lines": 178
+      }
+    ]
+  }
+]

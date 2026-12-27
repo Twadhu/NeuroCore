@@ -1,0 +1,25 @@
+{
+  "mission": "07 architecture correctness, not fault benchmark",
+  "frozen_before_executing_tests": true,
+  "architecture": "single writer physical state per machine, immutable anchors, separate context shadow, evidence ledger, independent authorization",
+  "numeric_model": {"state_domain": [-10000,10000], "input_limit": 1000, "sensor_limit": 12000, "a_numerator": 3, "a_denominator": 4, "process_error": 1,"reference_error": 2,"diagnostic_error": 1,"healthy_tolerance": 7,"fault_threshold": 9,"max_missing": 2,"shadow_limit": 2,"shadow_step": 1},
+  "capacity": {"machines": 8,"contexts_per_machine": 4,"hypotheses": 4,"history_receipts": 8,"temporal_bytes": 128,"checkpoint_bytes": 262144},
+  "development_seed": 701,
+  "heldout_integer_parity_seed": 70207,
+  "integer_parity_cases": 10000,
+  "chunk_replay_seed": 70307,
+  "ablation_seed": 70407,
+  "ablation_frames": 1200,
+  "host_timing_repeats": 5,
+  "acceptance": [
+    "all architectural invariants tested, no unauthorized write",
+    "all C/Python integer outputs identical including invalid and missing paths",
+    "continuous, chunked and checkpointed streams produce identical canonical state",
+    "shared numerical work at most one update per frame; three replicated readers produce identical numerical results with three updates",
+    "fault evidence retained despite repetitive faults, context switches and attempted learning",
+    "hypothesis overflow and invalid temporal adapter cannot yield trusted healthy or unique cause",
+    "no actuation authority ever",
+    "adversarial adaptive comparator may absorb fault; retain result even if not observed"
+  ],
+  "scope": "Synthetic scalar relaxation and reference-channel bounds, not actual motor, not Mission 06. No threshold or seed tuning using final results."
+}

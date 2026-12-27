@@ -1,0 +1,12 @@
+{"tick": 0, "occurrence": "HEALTHY", "attribution": "NONE", "candidates": [], "latch": false, "authority": "NONE"}
+{"tick": 1, "occurrence": "FAULT", "attribution": "CANDIDATE_SET", "candidates": ["CHANNEL_A_BIAS", "CHANNEL_A_GAIN_LIKE"], "latch": true, "authority": "NONE"}
+{"tick": 2, "occurrence": "FAULT", "attribution": "UNKNOWN_DEVIATION", "candidates": [], "latch": true, "authority": "NONE"}
+{"tick": 3, "occurrence": "UNVERIFIED_RECOVERY", "attribution": "NONE", "candidates": [], "latch": true, "authority": "NONE"}
+LEARN {'accepted': False, 'reason': 'LEARNING_GATE', 'control_authority': 'NONE'}
+RECOMMISSION {'accepted': True, 'reason': 'STATE_COMMITTED', 'control_authority': 'NONE'}
+{"tick": 4, "occurrence": "UNVERIFIED_RECOVERY", "attribution": "NONE", "candidates": [], "latch": true, "authority": "NONE"}
+{"tick": 5, "occurrence": "UNVERIFIED_RECOVERY", "attribution": "NONE", "candidates": [], "latch": true, "authority": "NONE"}
+{"tick": 6, "occurrence": "UNVERIFIED_RECOVERY", "attribution": "NONE", "candidates": [], "latch": true, "authority": "NONE"}
+VERIFY_RECOVERY {'accepted': True, 'reason': 'STATE_COMMITTED', 'control_authority': 'NONE'}
+{"tick": 7, "occurrence": "HEALTHY", "attribution": "NONE", "candidates": [], "latch": false, "authority": "NONE"}
+checkpoint replay identical d37efe3e8a91bce8ac386a0441db3337959b66232e4899ea74d19dbd7101ec40

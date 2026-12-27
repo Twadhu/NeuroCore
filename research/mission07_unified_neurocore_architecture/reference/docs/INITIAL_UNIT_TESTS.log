@@ -1,0 +1,41 @@
+test_authorized_event_replay (test_runtime.Tests.test_authorized_event_replay) ... ok
+test_bad_temporal_fails_closed (test_runtime.Tests.test_bad_temporal_fails_closed) ... ok
+test_checkpoint_and_external_watermark (test_runtime.Tests.test_checkpoint_and_external_watermark) ... ok
+test_chunk_equivalence_and_replay (test_runtime.Tests.test_chunk_equivalence_and_replay) ... ok
+test_context_isolation_and_continuity (test_runtime.Tests.test_context_isolation_and_continuity) ... ok
+test_contradiction (test_runtime.Tests.test_contradiction) ... ok
+test_evidence_readonly (test_runtime.Tests.test_evidence_readonly) ... ok
+test_healthy (test_runtime.Tests.test_healthy) ... ok
+test_hypothesis_capacity (test_runtime.Tests.test_hypothesis_capacity) ... ok
+test_investigation_reject_and_allow_advisory (test_runtime.Tests.test_investigation_reject_and_allow_advisory) ... ok
+test_known_and_unknown (test_runtime.Tests.test_known_and_unknown) ... ok
+test_learning_requires_external_authorization_and_scope (test_runtime.Tests.test_learning_requires_external_authorization_and_scope) ... ok
+test_machine_capacity (test_runtime.Tests.test_machine_capacity) ... ok
+test_maintenance_and_recovery (test_runtime.Tests.test_maintenance_and_recovery) ... ok
+test_missing_stale (test_runtime.Tests.test_missing_stale) ... ok
+test_missing_unknown_context (test_runtime.Tests.test_missing_unknown_context) ... ok
+test_new_fault_invalidates_recovery (test_runtime.Tests.test_new_fault_invalidates_recovery) ... ok
+test_no_automatic_learning (test_runtime.Tests.test_no_automatic_learning) ... ok
+test_numerical_invalid (test_runtime.Tests.test_numerical_invalid) ... FAIL
+test_persistence_across_context_and_disappearance (test_runtime.Tests.test_persistence_across_context_and_disappearance) ... ok
+test_raw_screen_independent (test_runtime.Tests.test_raw_screen_independent) ... ok
+test_reject_stale_and_gap (test_runtime.Tests.test_reject_stale_and_gap) ... ok
+test_repeated_fault_no_absorption (test_runtime.Tests.test_repeated_fault_no_absorption) ... ok
+test_rollback_shadow_preserves_evidence (test_runtime.Tests.test_rollback_shadow_preserves_evidence) ... ok
+test_shadow_bounds (test_runtime.Tests.test_shadow_bounds) ... ok
+test_state_isolation (test_runtime.Tests.test_state_isolation) ... ok
+test_temporal_veto_only (test_runtime.Tests.test_temporal_veto_only) ... ok
+
+======================================================================
+FAIL: test_numerical_invalid (test_runtime.Tests.test_numerical_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8ee538e33cbd/mission07_work/src/tests/test_runtime.py", line 128, in test_numerical_invalid
+    with self.assertRaises(ValueError):obs(0,a=bad)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.186s
+
+FAILED (failures=1)

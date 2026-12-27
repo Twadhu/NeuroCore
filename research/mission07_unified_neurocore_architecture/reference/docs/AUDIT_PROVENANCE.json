@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-27",
+  "scope": "original local/Library provided artifacts inspected, not included as duplicates",
+  "artifacts": [
+    {
+      "path": "incoming/continual_learning/CONTINUAL_LEARNING_INTEGRATION_GUIDE.md",
+      "name": "CONTINUAL_LEARNING_INTEGRATION_GUIDE.md",
+      "bytes": 6199,
+      "sha256": "1a98e5d808b15fe322a917f8a6406a7f7a86e79297ca356088b7dfdf8f7a0875"
+    },
+    {
+      "path": "incoming/continual_learning/NeuroCore_Continual_Learning_Code.zip",
+      "name": "NeuroCore_Continual_Learning_Code.zip",
+      "bytes": 21378230,
+      "sha256": "7a8a2bbd7f8e807aca98648f200bbbc616fded8d157bf34c4d684cefc54f73ae"
+    },
+    {
+      "path": "incoming/continual_learning/NeuroCore_Continual_Learning_Research_Report.pdf",
+      "name": "NeuroCore_Continual_Learning_Research_Report.pdf",
+      "bytes": 683588,
+      "sha256": "fe5b024cb540a8919975f00d8007923fb5afbadbbd74888ce185d9e90b27bcef"
+    },
+    {
+      "path": "incoming/continual_learning/continual_learning_results.json",
+      "name": "continual_learning_results.json",
+      "bytes": 1570992,
+      "sha256": "0137fa5c97eef8499cec90faaa424a6ef1352836d4ac2e1e36b71be21c514e95"
+    },
+    {
+      "path": "mission03_certified/deliverables/Certified_Adaptive_Intelligence_Code.zip",
+      "name": "Certified_Adaptive_Intelligence_Code.zip",
+      "bytes": 95364,
+      "sha256": "ee084d24395a55c696c0b845896e1e9dcb8552eb26cdcf9cd2f3686f6388aef5"
+    },
+    {
+      "path": "mission03_certified/deliverables/Certified_Adaptive_Intelligence_Research_Report.md",
+      "name": "Certified_Adaptive_Intelligence_Research_Report.md",
+      "bytes": 51470,
+      "sha256": "472522af655036068acce567d50471d2d65b3f2480746f9a5573289bbd934129"
+    },
+    {
+      "path": "mission03_certified/deliverables/Certified_Adaptive_Intelligence_Research_Report.pdf",
+      "name": "Certified_Adaptive_Intelligence_Research_Report.pdf",
+      "bytes": 287870,
+      "sha256": "4ef52eeff8455f850ccd4c95e25b19d8a2bd49cafc8d5b8e096198b4befce8f5"
+    },
+    {
+      "path": "mission03_certified/deliverables/GITHUB_INTEGRATION_GUIDE.md",
+      "name": "GITHUB_INTEGRATION_GUIDE.md",
+      "bytes": 2333,
+      "sha256": "51144db56d00a4e4a5e2ab21e5c77bf21d009075ee1606e6792765a506b88917"
+    },
+    {
+      "path": "mission03_certified/deliverables/SHA256SUMS.txt",
+      "name": "SHA256SUMS.txt",
+      "bytes": 547,
+      "sha256": "c949da71bf7ffab88c84c64709ed12c743b84a5b1652f7acfc752c9c9a4da113"
+    },
+    {
+      "path": "mission03_certified/deliverables/certified_adaptive_intelligence_results.json",
+      "name": "certified_adaptive_intelligence_results.json",
+      "bytes": 785796,
+      "sha256": "f1f1341065863146e6d952c975bc0f90a2e5dca73d6913637490382fbd635032"
+    },
+    {
+      "path": "mission07_work/audit/library/active/الخطط الدراسية/Active_Physical_Intelligence_Research_Report.pdf",
+      "name": "Active_Physical_Intelligence_Research_Report.pdf",
+      "bytes": 1165295,
+      "sha256": "398fc6b2270b271b605b97dc6c82ea4a5b0ce7ceb25be8b8765ac3d7427d441b"
+    },
+    {
+      "path": "mission07_work/audit/library/extras/الخطط الدراسية/active-physical-intelligence_source.zip",
+      "name": "active-physical-intelligence_source.zip",
+      "bytes": 1022129,
+      "sha256": "c8103331eb5eba31937f9ef52336af99c815bdc420eb4f72c05f2966ae73295d"
+    },
+    {
+      "path": "mission07_work/audit/library/extras/الخطط الدراسية/experimental_results.json",
+      "name": "experimental_results.json",
+      "bytes": 1052723,
+      "sha256": "273a3816e4914313bf0482c011c010413c7a4c567abf685448c6c429893c321e"
+    },
+    {
+      "path": "mission07_work/audit/library/extras/الخطط الدراسية/mathematical_verification_scripts.zip",
+      "name": "mathematical_verification_scripts.zip",
+      "bytes": 5409,
+      "sha256": "2a82bd033bd4649c6793a1232cc313c377c39f533de75c152f97ac0a119b1d89"
+    },
+    {
+      "path": "mission07_work/audit/library/extras/الخطط الدراسية/report_markdown_with_figures.zip",
+      "name": "report_markdown_with_figures.zip",
+      "bytes": 737035,
+      "sha256": "521997a3eaa7149379eb494241111b83115cd4c5ac479f7213f89f51b3fbd1bc"
+    },
+    {
+      "path": "mission07_work/audit/library/extras/الخطط الدراسية/round2_results.json",
+      "name": "round2_results.json",
+      "bytes": 99466,
+      "sha256": "fc8a35392ee779025076bafb18fcbc564eedf380085ac62db7f0ba3d2ddf6ed9"
+    },
+    {
+      "path": "mission07_work/audit/library/openworld/الخطط الدراسية/Open_World_Causal_Intelligence_Code.zip",
+      "name": "Open_World_Causal_Intelligence_Code.zip",
+      "bytes": 1893060,
+      "sha256": "a417b4be7432217d9480a6f1e4d0c404d97967d30d244052c79e3490a97bd00f"
+    },
+    {
+      "path": "mission07_work/audit/library/openworld/الخطط الدراسية/Open_World_Causal_Intelligence_Research_Report.md",
+      "name": "Open_World_Causal_Intelligence_Research_Report.md",
+      "bytes": 37169,
+      "sha256": "e5280db4157b1fce8627fc38555b80fb1b037342d47c1aa193759e718d8ecc30"
+    },
+    {
+      "path": "mission07_work/audit/library/openworld/الخطط الدراسية/Open_World_Causal_Intelligence_Research_Report.pdf",
+      "name": "Open_World_Causal_Intelligence_Research_Report.pdf",
+      "bytes": 876188,
+      "sha256": "d837ee7baf2895bbe67b39f939f942e6be3f39e7e32f353ef4be7ba1f8d84528"
+    },
+    {
+      "path": "mission07_work/audit/library/openworld/الخطط الدراسية/Open_World_Round2_Code.zip",
+      "name": "Open_World_Round2_Code.zip",
+      "bytes": 3421118,
+      "sha256": "3d11b800e5777fd75dd5d6b9344f04c3e0a52da449ffb5e28041fc37d41ac9f6"
+    },
+    {
+      "path": "mission07_work/audit/library/openworld/الخطط الدراسية/open_world_causal_results.json",
+      "name": "open_world_causal_results.json",
+      "bytes": 245040,
+      "sha256": "4a2d3bc7debcdb5a1c47082d8ceae662eb1ea040a5a76bc260b9ea8360b6f640"
+    },
+    {
+      "path": "mission07_work/audit/library/round2/الخطط الدراسية/Round2_Wider_Laws_and_Stop_Rule_Report.md",
+      "name": "Round2_Wider_Laws_and_Stop_Rule_Report.md",
+      "bytes": 10512,
+      "sha256": "748704de4be4728d2f43d8d7fae0230d64cb8e9e80a8dfe3fbde8fcbff4108ed"
+    },
+    {
+      "path": "mission07_work/audit/library/round2/الخطط الدراسية/Round2_Wider_Laws_and_Stop_Rule_Report.pdf",
+      "name": "Round2_Wider_Laws_and_Stop_Rule_Report.pdf",
+      "bytes": 376431,
+      "sha256": "a13ae6b99467cb2fb7aa3ce8daa4019ff5df14a814a1bde50fce85d6ddf69689"
+    },
+    {
+      "path": "research_mission01/MachinePulse_WCRM_Research_Paper.md",
+      "name": "MachinePulse_WCRM_Research_Paper.md",
+      "bytes": 68659,
+      "sha256": "eff91a5dbc250596152c942ffc19e24d99e229503c305467bde6866b833e54d1"
+    },
+    {
+      "path": "research_mission01/wcrm_verification.py",
+      "name": "wcrm_verification.py",
+      "bytes": 3462,
+      "sha256": "10f7eac839c4b7f90012499286de0ac46e412e88536fee409ae6e3db66c9ee8d"
+    },
+    {
+      "path": "research_mission01/wcrm_verification_results.json",
+      "name": "wcrm_verification_results.json",
+      "bytes": 406,
+      "sha256": "56a7137ac998fcc8234eb534e3b15a7665bebebeb1e86175f5e1a351ff4f1695"
+    },
+    {
+      "path": "upload/Zone_Learning_Code(1).zip",
+      "name": "Zone_Learning_Code(1).zip",
+      "bytes": 727746,
+      "sha256": "0ac264b01673927dfb3757a3fbbc289d665f7bbcc02ab4f7190a58da7994c416"
+    },
+    {
+      "path": "upload/Zone_Learning_Research_Report(1).pdf",
+      "name": "Zone_Learning_Research_Report(1).pdf",
+      "bytes": 614047,
+      "sha256": "e0f19d96e8c2d1c010fce18c25141dc5f4676a71821cf7e7a2a15d0c2da18683"
+    },
+    {
+      "path": "upload/zone_learning_results(1).json",
+      "name": "zone_learning_results(1).json",
+      "bytes": 2331379,
+      "sha256": "384af203b803545c2f0c4eab77c840950f35287d0f1e26fa83fc4f34b472624a"
+    },
+    {
+      "path": "MachinePulse_WCRM_Zone_Research_Archive.zip",
+      "name": "MachinePulse_WCRM_Zone_Research_Archive.zip",
+      "bytes": 2253696,
+      "sha256": "ca92fcd61ab74d4deed0f87e04c5571a316fc46c2bc5705c40de317079820d22"
+    },
+    {
+      "path": "research_archive_staging/docs/research/wcrm/MachinePulse_WCRM_Research_Paper.pdf",
+      "name": "MachinePulse_WCRM_Research_Paper.pdf",
+      "bytes": 717545,
+      "sha256": "63e606d87c52c997c80a226fc2e57db104ce189396476222b9a82ba6fade3cdc"
+    }
+  ],
+  "wcrm_zone_archive_crc_pass": true
+}
