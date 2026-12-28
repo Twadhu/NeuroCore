@@ -1,0 +1,348 @@
+{
+  "schema": "umil.matrix/1.0",
+  "package_mode": {
+    "live": "executed by the adapter",
+    "laboratory": "executable study in this package",
+    "replay": "stored results only",
+    "not included": "described only"
+  },
+  "studio_mode": {
+    "now": "can be called today",
+    "optional": "can be called or copied with extra work or dependencies",
+    "archival": "show as archival replay only",
+    "no": "keep out of the application"
+  },
+  "note": "All evidence is simulation or synthetic unless stated. Pull requests of both repositories were open and not merged when read; identities were checked by hash or commit.",
+  "shared_state": [
+    "healthy reference (13 values, mean, covariance) bound to machine and maintenance epoch",
+    "context id",
+    "records with experiment name, unit and start time",
+    "11 places as common language of all methods",
+    "log evidence in nats within one method (not comparable between methods)"
+  ],
+  "incompatible_assumptions": [
+    {
+      "between": [
+        "mission 04",
+        "mission 05 R2",
+        "Fix 1"
+      ],
+      "issue": "each has its own hypothesis list and priors; posterior shares must not be averaged or multiplied"
+    },
+    {
+      "between": [
+        "mission 05 R2",
+        "mission 06"
+      ],
+      "issue": "static laws against functions of time"
+    },
+    {
+      "between": [
+        "mission 06",
+        "Fix 1"
+      ],
+      "issue": "one unknown mechanism against up to two"
+    },
+    {
+      "between": [
+        "closure",
+        "causal memory"
+      ],
+      "issue": "a drift that closes in all contexts is accepted by one and only provisional in the other"
+    },
+    {
+      "between": [
+        "WCRM",
+        "motor diagnosis"
+      ],
+      "issue": "needs declared step bounds that no diagnosis provides"
+    },
+    {
+      "between": [
+        "mission 07",
+        "motor engines"
+      ],
+      "issue": "integer scalar state against 13 real parameters with covariance"
+    }
+  ],
+  "studies": [
+    {
+      "id": "anchored",
+      "name": "Anchored diagnosis",
+      "source": "PulseTech PR 18 (study) and NeuroCore PR 13 (core re-implementation by another agent); local deliverables byte-identical to PR 18",
+      "computes": "Residuals of a five-channel motor balance against commissioned values bound to a reference current test; verdict set from sequential evidence",
+      "shares": [
+        "commissioned reference",
+        "motor balances",
+        "candidate sets"
+      ],
+      "assumes": [
+        "healthy reference valid",
+        "known motor type"
+      ],
+      "guarantee": "Exact ambiguity statement under the linearised balance; does not survive integration as code because the state layout differs",
+      "weakened": "Early impossibility floors were numerical and were withdrawn (mission 04 erratum)",
+      "package_mode": "replay",
+      "studio_mode": "archival",
+      "evidence_short": "40 motors, 600 episodes",
+      "reason_short": "superseded by mission 04, same physics and larger test programme"
+    },
+    {
+      "id": "closure",
+      "name": "Continual learning and closure",
+      "source": "PulseTech PR 21; local deliverables byte-identical",
+      "computes": "Filter that lets a reference follow only drifts that close the balance in several contexts",
+      "shares": [
+        "context identifiers",
+        "reference with covariance"
+      ],
+      "assumes": [
+        "a fault shows in several contexts",
+        "visits are comparable"
+      ],
+      "guarantee": "None distribution free; empirical 1.3 % false alarm share, 0.6 % of a gradual friction fault learned",
+      "weakened": "Fails when the fault shows in one context only: 431 of 690 fault visits without alarm (this package)",
+      "package_mode": "laboratory",
+      "studio_mode": "archival",
+      "evidence_short": "40 lives + mismatch suite",
+      "reason_short": "needs many visits of one machine; no live data source yet"
+    },
+    {
+      "id": "zone",
+      "name": "Zone learning",
+      "source": "PulseTech PR 20; local deliverables byte-identical",
+      "computes": "Local reference corrections in operating zones",
+      "shares": [
+        "context identifiers"
+      ],
+      "assumes": [
+        "zones revisited"
+      ],
+      "guarantee": "None",
+      "weakened": "The study itself decided not to adopt it as main engine",
+      "package_mode": "replay",
+      "studio_mode": "archival",
+      "evidence_short": "40 lives, own no-adopt decision",
+      "reason_short": "negative decision of the study is kept"
+    },
+    {
+      "id": "wcrm",
+      "name": "WCRM certificates",
+      "source": "PulseTech PR 20, commit 36656ce, verification script vendored; by another research agent",
+      "computes": "Exact rational bounds on a healthy shift from witnesses that cancel the fault, given declared step bounds",
+      "shares": [
+        "context graph"
+      ],
+      "assumes": [
+        "declared bounds on drift and fault steps are true"
+      ],
+      "guarantee": "Containment under its assumptions; algebra only. It fails without notice when the fault step exceeds the declared bound (0.2, 0.4, 0.8 against 0.10)",
+      "weakened": "Not a statement about real faults",
+      "package_mode": "laboratory",
+      "studio_mode": "optional",
+      "evidence_short": "4,500 algebra cases + sweep",
+      "reason_short": "proof stands, its assumption cannot be checked from the same data"
+    },
+    {
+      "id": "certified",
+      "name": "Certified adaptive memory",
+      "source": "PulseTech PR 24, commit 31876f2, vendored; by another research agent",
+      "computes": "Interval monitor that updates only inside a certified healthy set",
+      "shares": [
+        "reference",
+        "context"
+      ],
+      "assumes": [
+        "bounded drift budget"
+      ],
+      "guarantee": "Containment inside the declared model only",
+      "weakened": "95.7 % of healthy frames end as UNKNOWN; containment violated under model mismatch",
+      "package_mode": "laboratory",
+      "studio_mode": "no",
+      "evidence_short": "12 seeds; 1 dev seed here",
+      "reason_short": "study does not recommend deployment"
+    },
+    {
+      "id": "m04",
+      "name": "Mission 04 active diagnosis",
+      "source": "PulseTech PR 22 with the erratum on the noise bound in PR 23; local code vendored as src/seek",
+      "computes": "Laplace evidence for a closed list of single and double faults, misfit test, next experiment",
+      "shares": [
+        "records",
+        "reference",
+        "experiment names",
+        "places"
+      ],
+      "assumes": [
+        "fault is on the list, or the misfit test reacts"
+      ],
+      "guarantee": "Bayes rule under the model",
+      "weakened": "An unknown voltage sensor error gives 63 % confident errors (19 of 30)",
+      "package_mode": "live",
+      "studio_mode": "now",
+      "evidence_short": "640 episodes, 40 motors",
+      "reason_short": "fast comparator (below one second); best on common-cause sensor errors, worst on hiding pairs"
+    },
+    {
+      "id": "m05r2",
+      "name": "Mission 05 R2 open world",
+      "source": "local repository, commit 557a2ba, vendored as src/openw. PR 23 holds the first round of mission 05 only; round 2 is not on GitHub",
+      "computes": "Evidence for static unknown laws at each place",
+      "shares": [
+        "records",
+        "reference",
+        "places"
+      ],
+      "assumes": [
+        "unknown law is static"
+      ],
+      "guarantee": "Bayes rule under the model",
+      "weakened": "37.8 % confident errors with two faults; time-dependent faults violate its assumption",
+      "package_mode": "live",
+      "studio_mode": "optional",
+      "evidence_short": "9 of 13 targets met",
+      "reason_short": "optional comparator; statements are weaker than Fix 1 in most groups"
+    },
+    {
+      "id": "m06",
+      "name": "Mission 06 temporal (frozen)",
+      "source": "PulseTech PR 25; local code 5d82a3a, vendored as src/tempo6",
+      "computes": "Evidence for one unknown function of time at each place",
+      "shares": [
+        "records",
+        "reference",
+        "places",
+        "posterior u(t)"
+      ],
+      "assumes": [
+        "at most one unknown mechanism"
+      ],
+      "guarantee": "Bayes rule under the model",
+      "weakened": "36.9 % confident errors when two faults are present",
+      "package_mode": "live",
+      "studio_mode": "no",
+      "evidence_short": "3 of 12 targets met",
+      "reason_short": "research comparator only; still has the two crashes that Fix 1 removes"
+    },
+    {
+      "id": "fix1",
+      "name": "Two faults, Fix 1",
+      "source": "local repository temporal_r2_fix1, commit 687fbc8; not on GitHub at the time of this package",
+      "computes": "Evidence for one or two unknown mechanisms, 'at least' statements, candidate sets, next experiment",
+      "shares": [
+        "everything the adapter exposes"
+      ],
+      "assumes": [
+        "at most two mechanisms",
+        "motor model",
+        "declared priors and noise"
+      ],
+      "guarantee": "Bayes rule under the model; ends without a statement when nothing can be fitted",
+      "weakened": "Primary target missed; 85 % errors on common-cause sensor faults; 12 % false alarms",
+      "package_mode": "live",
+      "studio_mode": "now",
+      "evidence_short": "1,368 episodes, 24 motors",
+      "reason_short": "primary method, advisory and experimental, simulated records only so far"
+    },
+    {
+      "id": "m07",
+      "name": "Mission 07 gated runtime",
+      "source": "NeuroCore PR 14, commit f6d0c69, vendored; by another research agent",
+      "computes": "Integer state machine: signed learning rights, epochs, recommissioning",
+      "shares": [
+        "epoch id",
+        "context id",
+        "authority fields"
+      ],
+      "assumes": [
+        "keys and people are trustworthy"
+      ],
+      "guarantee": "No reference write without a valid signature (tested, not formally proved)",
+      "weakened": "Synthetic scalar signal; no diagnosis",
+      "package_mode": "laboratory",
+      "studio_mode": "optional",
+      "evidence_short": "31 tests, C parity 10,000 cases",
+      "reason_short": "rule is ready to copy as a contract; signal model is a fixture"
+    },
+    {
+      "id": "m08",
+      "name": "Mission 08 observation bridge",
+      "source": "PulseTech PR 26, commit 87d72f8, one file vendored for reference; by another research agent",
+      "computes": "Packet format, bench design, two-parameter motor fit on public speed recordings",
+      "shares": [
+        "units",
+        "time stamps",
+        "packet"
+      ],
+      "assumes": [
+        "calibrated sensors"
+      ],
+      "guarantee": "Bit parity of C and Python",
+      "weakened": "No fault data; hydraulic goal not met; no own bench measurement",
+      "package_mode": "not included",
+      "studio_mode": "optional",
+      "evidence_short": "36 public recordings, HIL",
+      "reason_short": "source of real records once the bench exists"
+    },
+    {
+      "id": "identifiability",
+      "name": "Identifiability and sensors (new)",
+      "source": "this package, umil/identify.py",
+      "computes": "Separation of cause pairs in nats, Fisher rank, sensor proposal, exact twin",
+      "shares": [
+        "reference",
+        "experiment programme"
+      ],
+      "assumes": [
+        "linear Gaussian around the reference",
+        "declared fault sizes"
+      ],
+      "guarantee": "Exact twin: identical model readings, no algorithm can separate them",
+      "weakened": "Simulation model, not a measured motor",
+      "package_mode": "live",
+      "studio_mode": "now",
+      "evidence_short": "12 motors, 9 pairs",
+      "reason_short": "below one second, no diagnosis involved"
+    }
+  ],
+  "mission09": {
+    "date": "2026-12-28",
+    "baseline_commit": "c4b9e31e2b9adf199bc3aa77b881d2e4e744a108",
+    "release": "https://github.com/Twadhu/PulseTech/releases/tag/studio2-umil-competition-20261228",
+    "policy": "Frozen sources, no automatic actuation or memory write; all live calculations simulated unless explicitly public recorded speed prediction. Research claims and original UMIL matrix preserved below.",
+    "decisions": {
+      "anchored": "adapter_or_archive",
+      "closure": "isolated_archive",
+      "zone": "isolated_archive",
+      "wcrm": "adapter_fixture_only",
+      "certified": "adapter_fixture_only",
+      "m04": "adapter_comparator",
+      "m05r2": "adapter_comparator",
+      "m06": "rejected_as_primary_comparator_only",
+      "fix1": "adapter_experimental_primary",
+      "m07": "isolated_runtime_reference",
+      "m08": "selected_product_acquisition_prediction_and_host_reference",
+      "identifiability": "adapter_live_simulation"
+    },
+    "source_corrections": {
+      "m05r2": "https://github.com/Twadhu/PulseTech/pull/29",
+      "fix1": "https://github.com/Twadhu/PulseTech/pull/30"
+    },
+    "integrate_now": [
+      "Studio P11 twin",
+      "acquisition contract",
+      "physical session",
+      "journal",
+      "versioned UMIL host adapter",
+      "public recorded speed predictor"
+    ],
+    "reject_as_production": [
+      "P3 SNN diagnostic decisions",
+      "Q15 covariance runtime",
+      "frozen Mission06 primary",
+      "Closure automatic reference promotion",
+      "unvalidated investigation execution"
+    ],
+    "hardware_validation": "not performed"
+  }
+}
