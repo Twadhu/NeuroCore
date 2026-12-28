@@ -1,0 +1,5 @@
+# Integration verification report
+
+Date 2026-12-28. Mission09 local Python 3.12 Linux baseline: **39/39 unittest cases passed** (15.571 s). Coverage: startup/HTTP, 20 demos, 11 figure bytes, 12 contract examples, 7 archive jobs/export, source hashes, uncertainty, bad requests and dependency refusal. Byte-preserved prior reports document 31 original UMIL pytest cases passed, 39 product cases, 18 browser checks; do not add test counts as independent accuracy evidence. Exact pinned numeric environment is not installed on this host (Numba absent); fresh UMIL live computation and numerical deadline cannot be claimed. Prior independent report documents live simulations including timeout and mismatched results. Earlier actual Windows Studio 1 test is user-reported; UMIL Windows launchers/wheels remain untested here. No physical motor, MCU, FPGA or ASIC testing.
+
+No historical branches or engines changed. The host-only incremental hardening is reviewed independently on an engineering copy, not in competition release. Full test logs and patch belong to its branch. A failed request is never proof of health.
